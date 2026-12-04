@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>消防指挥官 · Fire Commander — HLF 20</title>
+<link rel="stylesheet" href="./styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="viewport"><canvas id="scene"></canvas></div>
+
+<!-- ══════════ LOADING ══════════ -->
+<div id="loading" class="screen active">
+  <div class="load-box">
+    <div class="load-mark">
+      <span class="truck-ico">🚒</span>
+    </div>
+    <h1>消防指挥官</h1>
+    <p class="sub">FIRE COMMANDER · HLF 20 救援消防车模拟</p>
+    <div class="load-bar"><i id="loadFill"></i></div>
+    <p id="loadMsg" class="load-msg">正在装载消防车模型…</p>
+  </div>
+</div>
+
+<!-- ══════════ MAIN MENU ══════════ -->
+<div id="menu" class="screen">
+  <div class="menu-box">
+    <div class="menu-head">
+      <span class="badge">FS 级 3D 驾驶模拟</span>
+      <h1>消防指挥官</h1>
+      <p class="sub">HLF 20 · Löschfahrzeug · 城市灭火任务</p>
+    </div>
+
+    <div class="menu-grid">
+      <button class="opt" data-act="start">
+        <b>开始任务</b><span>进入城市，响应火警</span>
+      </button>
+      <button class="opt" data-act="mission">
+        <b>任务选择</b><span>建筑火灾 / 车辆火灾 / 山林火</span>
+      </button>
+      <button class="opt" data-act="help">
+        <b>操作说明</b><span>驾驶、水泵、瞄准、任务</span>
+      </button>
+      <button class="opt" data-act="settings">
+        <b>画质与设置</b><span>阴影、粒子、音量</span>
+      </button>
+    </div>
+
+    <div id="missionPicker" class="picker hidden">
+      <h2>选择任务</h2>
+      <div class="mission-list" id="missionList"></div>
+    </div>
+
+    <div id="settingsPanel" class="picker hidden">
+      <h2>设置</h2>
+      <label class="row"><span>阴影质量</span>
+        <select id="setShadow"><option value="off">关闭</option><option value="low">低</option><option value="high" selected>高</option></select>
+      </label>
+      <label class="row"><span>渲染像素比</span>
+        <select id="setDpr"><option value="0.75">0.75</option><option value="1" selected>1.0</option><option value="1.5">1.5</option></select>
+      </label>
+      <label class="row"><span>粒子密度</span>
+        <select id="setFx"><option value="low">低</option><option value="medium" selected>中</option><option value="high">高</option></select>
+      </label>
+      <label class="row"><span>音量</span>
+        <input id="setVol" type="range" min="0" max="100" value="70" />
+      </label>
+      <label class="row"><span>时间</span>
+        <select id="setTime"><option value="day">白天</option><option value="dusk" selected>黄昏</option><option value="night">夜间</option></select>
+      </label>
+      <button class="btn wide" data-act="closeSettings">返回</button>
+    </div>
+
+    <p class="hint">按 <kbd>Enter</kbd> 直接进入任务 · <kbd>H</kbd> 查看操作</p>
+  </div>
+</div>
+
+<!-- ══════════ HUD ══════════ -->
+<div id="hud" class="hidden">
+
+  <div class="hud-tl">
+    <div class="panel mission">
+      <div class="p-head"><span id="mTitle">建筑火灾</span><span id="mDist" class="dist">—</span></div>
+      <div class="p-body">
+        <div class="obj"><i>■</i><span id="mObj1">前往火场</span></div>
+        <div class="obj muted"><i>□</i><span id="mObj2">连接消火栓补水</span></div>
+        <div class="obj muted"><i>□</i><span id="mObj3">返回消防站</span></div>
+      </div>
+      <div class="p-foot"><span>剩余时间 <b id="mTime">03:00</b></span><span>分数 <b id="mScore">0</b></span></div>
+    </div>
+  </div>
+
+  <div class="hud-tr">
+    <div class="panel mapwrap">
+      <canvas id="minimap" width="320" height="320"></canvas>
+      <div class="compass"><span id="compassTxt">N</span></div>
+    </div>
+  </div>
+
+  <div class="hud-bl">
+    <div class="panel dash">
+      <div class="speedo">
+        <svg viewBox="0 0 120 120">
+          <path class="arc-bg" d="M 22 96 A 55 55 0 1 1 98 96" />
+          <path id="revArc" class="arc-fg" d="M 22 96 A 55 55 0 1 1 98 96" />
+        </svg>
+        <div class="speed-read"><b id="speedVal">0</b><span>km/h</span></div>
+        <div class="gear" id="gearVal">N</div>
+      </div>
+      <div class="side-gauges">
+        <div class="fuelbar"><span>燃油</span><i><b id="fuelFill" style="width:100%"></b></i></div>
+        <div class="warn" id="warnRow">
+          <span class="w" id="warnEngine">引擎</span>
+          <span class="w" id="warnPump">水泵</span>
+          <span class="w" id="warnDamage">车损</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-br">
+    <div class="panel water">
+      <div class="w-head">水罐 <b id="waterL">2000</b><span>/ 2000 L</span></div>
+      <div class="tank"><i id="tankFill" style="width:100%"></i><em id="tankPct">100%</em></div>
+      <div class="w-row">
+        <div class="stat"><span>压力</span><b id="pressVal">0.0</b><i>bar</i></div>
+        <div class="stat"><span>流量</span><b id="flowVal">0</b><i>L/min</i></div>
+      </div>
+      <div class="w-toggles">
+        <span class="tg off" id="tgPump">水泵 <b>P</b></span>
+        <span class="tg off" id="tgMonitor">车载炮 <b>M</b></span>
+        <span class="tg off" id="tgHose">水带 <b>H</b></span>
+        <span class="tg off" id="tgBeacon">警灯 <b>L</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-center">
+    <div id="crosshair" class="crosshair hidden"></div>
+    <div id="toast" class="toast"></div>
+    <div id="objective" class="objective">前往火场</div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="keyhints" id="keyhints">
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 驾驶 · <kbd>Shift</kbd> 手刹 · <kbd>Space</kbd> 鸣笛
+      · <kbd>L</kbd> 警灯 · <kbd>P</kbd> 水泵 · <kbd>M</kbd> 车载炮 · <kbd>H</kbd> 水带 · <kbd>C</kbd> 视角
+    </div>
+  </div>
+
+  <div id="waterOverlay" class="water-overlay"></div>
+</div>
+
+<!-- ══════════ PAUSE ══════════ -->
+<div id="pause" class="screen overlay">
+  <div class="pause-box">
+    <h2>已暂停</h2>
+    <div class="pause-actions">
+      <button class="btn primary" data-act="resume">继续 (Esc)</button>
+      <button class="btn" data-act="help">操作说明</button>
+      <button class="btn" data-act="restart">重新开始任务</button>
+      <button class="btn danger" data-act="quit">退出到主菜单</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ HELP ══════════ -->
+<div id="help" class="screen overlay">
+  <div class="help-box">
+    <h2>操作说明</h2>
+    <div class="help-cols">
+      <div>
+        <h3>驾驶</h3>
+        <table>
+          <tr><td><kbd>W</kbd> / <kbd>↑</kbd></td><td>油门</td></tr>
+          <tr><td><kbd>S</kbd> / <kbd>↓</kbd></td><td>刹车 / 倒车</td></tr>
+          <tr><td><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></td><td>转向</td></tr>
+          <tr><td><kbd>Shift</kbd></td><td>手刹</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>鸣笛</td></tr>
+          <tr><td><kbd>C</kbd></td><td>切换视角</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>灭火作业</h3>
+        <table>
+          <tr><td><kbd>L</kbd></td><td>警灯 / 警笛</td></tr>
+          <tr><td><kbd>P</kbd></td><td>水泵开关</td></tr>
+          <tr><td><kbd>M</kbd></td><td>车载炮开关</td></tr>
+          <tr><td>鼠标</td><td>瞄准（水炮 / 水带）</td></tr>
+          <tr><td>左键</td><td>开火（按住）</td></tr>
+          <tr><td><kbd>F</kbd></td><td>连接消火栓补水</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="tip">操作流程：抵达火场 → 停稳 → <kbd>P</kbd> 开水泵 → <kbd>M</kbd> 开车载炮 → 鼠标瞄准 → 左键喷射。
+      水量不足时，靠近消火栓按 <kbd>F</kbd> 补水，或返回消防站。</p>
+    <button class="btn wide" data-act="closeHelp">关闭</button>
+  </div>
+</div>
+
+<!-- ══════════ RESULTS ══════════ -->
+<div id="results" class="screen overlay">
+  <div class="results-box">
+    <div id="rankBadge" class="rank">A</div>
+    <h2 id="resTitle">任务完成</h2>
+    <div class="res-rows" id="resRows"></div>
+    <div class="pause-actions">
+      <button class="btn primary" data-act="restart">再来一次</button>
+      <button class="btn" data-act="quit">返回主菜单</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

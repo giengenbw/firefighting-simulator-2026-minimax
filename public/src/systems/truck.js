@@ -1,0 +1,384 @@
+// ─────────────────────────────────────────────────────────────
+//  truck.js — assembles the loaded GLB into a playable vehicle:
+//  wheel steering/spin, beacons, roof monitor, hand line
+// ─────────────────────────────────────────────────────────────
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const REST_COMPRESSION = 0.149;   // static suspension compression (m)
+const _v = new THREE.Vector3();
+const _q = new THREE.Quaternion();
+const _e = new THREE.Euler();
+
+export class Truck {
+  constructor(scene) {
+    this.scene = scene;
+    this.root = new THREE.Group();
+    this.root.name = 'Truck';
+    scene.add(this.root);
+
+    this.model = null;
+    this.meta = null;
+    this.wheels = [];
+    this.beacons = [];
+    this.blitzers = [];
+    this.ready = false;
+    this.usedFallback = false;
+    this.comOffset = new THREE.Vector3(0, 0.7, -0.3);
+    this.aimYaw = 0; this.aimPitch = 0.12;
+    this.monitorOn = false;
+    this.hoseDeployed = false;
+    this.beaconsOn = false;
+
+    this.monitor = this._buildMonitor();
+    this.hose = this._buildHose();
+    this.root.add(this.monitor.pivot);
+    this.root.add(this.hose.group);
+    this.headlights = [];
+  }
+
+  async loadModel(url, metaUrl) {
+    const loader = new GLTFLoader();
+    let gltf = null, meta = null;
+    try {
+      // fetch first: GLTFLoader.loadAsync never rejects on an HTTP error,
+      // so a missing GLB would hang the loading screen forever
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
+      const buf = await res.arrayBuffer();
+      gltf = await new Promise((resolve, reject) => {
+        loader.parse(buf, '', resolve, reject);
+      });
+    } catch (e) {
+      console.warn('GLB load failed, using fallback truck:', e);
+      this.buildFallback();
+      return { ok: false, error: String(e) };
+    }
+    try {
+      const mres = await fetch(metaUrl, { cache: 'no-cache' });
+      meta = mres.ok ? await mres.json() : null;
+    } catch (e) { meta = null; }
+    this.meta = meta;
+    this.model = gltf.scene;
+    this.root.add(this.model);
+    this.model.traverse(o => {
+      if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+    });
+    this._bindWheels();
+    this._bindLights();
+    this._placeMonitor();
+    this.ready = true;
+    return { ok: true };
+  }
+
+  _findNode(name) {
+    if (!this.model || !name) return null;
+    let found = null;
+    this.model.traverse(o => { if (!found && o.name === name) found = o; });
+    return found;
+  }
+  _findNodeLike(re) {
+    let found = null;
+    if (!this.model) return null;
+    this.model.traverse(o => { if (!found && re.test(o.name)) found = o; });
+    return found;
+  }
+
+  _bindWheels() {
+    this.wheels = [];
+    const metaWheels = (this.meta && this.meta.wheels) || [];
+    const list = metaWheels.length ? metaWheels : [];
+    const used = new Set();
+
+    for (const w of list) {
+      let node = this._findNode(w.node);
+      if (!node && w.id) node = this._findNodeLike(new RegExp('wheel.*' + w.id, 'i'));
+      if (!node) node = this._findNodeLike(new RegExp(w.id || 'wheel', 'i'));
+      if (!node || used.has(node)) continue;
+      used.add(node);
+      this._registerWheel(node, w.id, w.steer !== false);
+    }
+
+    // anything that still looks like a wheel but is not registered
+    this.model.traverse(o => {
+      if (used.has(o)) return;
+      if (o.isMesh && /wheel|tire|reifen|rim/i.test(o.name)) {
+        this._registerWheel(o, o.name, false);
+      }
+    });
+
+    // correct positions from meta if the exporter kept source-space translations
+    for (const w of this.wheels) {
+      const mw = metaWheels.find(m => m.id === w.id);
+      if (!mw || !mw.position) continue;
+      const modelPos = this._modelPos(w.node);
+      const want = new THREE.Vector3(...mw.position);
+      if (modelPos.distanceTo(want) > 0.6) {
+        const parent = w.node.parent;
+        parent.updateWorldMatrix(true, false);
+        const inv = new THREE.Matrix4().copy(parent.matrixWorld).invert();
+        w.node.position.copy(want.applyMatrix4(inv));
+        w.basePos.copy(w.node.position);
+      }
+    }
+  }
+
+  _modelPos(node) {
+    const p = new THREE.Vector3();
+    node.getWorldPosition(p);
+    if (this.model) this.model.worldToLocal(p);
+    return p;
+  }
+
+  _registerWheel(node, id, steerable) {
+    const rec = {
+      node, id: id || node.name,
+      baseQuat: node.quaternion.clone(),
+      basePos: node.position.clone(),
+      steer: !!steerable, physIndex: -1, spinAngle: 0
+    };
+    node.userData.truckWheel = rec;
+    this.wheels.push(rec);
+    return rec;
+  }
+
+  _bindLights() {
+    this.beacons = []; this.blitzers = [];
+    const grab = (rec, colorHex) => {
+      const node = rec.node;
+      const mats = [];
+      node.traverse(o => {
+        if (o.isMesh) {
+          o.material = o.material.clone();
+          mats.push(o.material);
+          if (!o.material.emissive) o.material.emissive = new THREE.Color(0xffffff);
+          o.material.emissiveIntensity = 0.12;
+        }
+      });
+      const pos = this._modelPos(node);
+      return { node, mats, color: new THREE.Color(colorHex), pos, phase: Math.random() * 6.28 };
+    };
+    for (const b of ((this.meta && this.meta.beacons) || [])) {
+      const node = this._findNode(b.node) || this._findNodeLike(/beacon/i);
+      if (!node) continue;
+      this.beacons.push(grab({ node }, b.color || 0x2a6fff));
+    }
+    for (const b of ((this.meta && this.meta.blitzers) || [])) {
+      const node = this._findNode(b.node) || this._findNodeLike(/blitzer|flash/i);
+      if (!node) continue;
+      this.blitzers.push(grab({ node }, b.color || 0x2a6fff));
+    }
+  }
+
+  _placeMonitor() {
+    const existing = this._findNodeLike(/monitor|kanone|cannon|turm/i);
+    const bb = new THREE.Box3().setFromObject(this.model);
+    const roofY = bb.max.y;
+    if (existing) {
+      const p = this._modelPos(existing);
+      this.monitor.pivot.position.copy(p);
+      this.monitor.barrel.visible = false;
+    } else {
+      this.monitor.pivot.position.set(0, roofY - 0.15, -1.0);
+    }
+    this.roofY = roofY;
+  }
+
+  _buildMonitor() {
+    const pivot = new THREE.Group(); pivot.name = 'MonitorPivot';
+    const steel = new THREE.MeshStandardMaterial({ color: 0x2b2f36, roughness: 0.45, metalness: 0.7 });
+    const red = new THREE.MeshStandardMaterial({ color: 0xb4342f, roughness: 0.4, metalness: 0.35 });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xd8b23a, roughness: 0.3, metalness: 0.9 });
+
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 0.16, 16), steel);
+    base.position.y = 0.08; pivot.add(base);
+
+    const yawNode = new THREE.Group(); yawNode.position.y = 0.16; pivot.add(yawNode);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.34, 14), red);
+    body.rotation.z = Math.PI / 2; body.position.y = 0.26; yawNode.add(body);
+
+    const pitchNode = new THREE.Group(); pitchNode.position.set(0, 0.26, 0); yawNode.add(pitchNode);
+    const barrel = new THREE.Group(); pitchNode.add(barrel);
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, 0.95, 14), steel);
+    tube.rotation.x = Math.PI / 2; tube.position.z = -0.42; barrel.add(tube);
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.09, 0.16, 12), brass);
+    nozzle.rotation.x = Math.PI / 2; nozzle.position.z = -0.94; barrel.add(nozzle);
+    const muzzle = new THREE.Object3D(); muzzle.position.set(0, 0, -1.04); barrel.add(muzzle);
+    return { pivot, yawNode, pitchNode, barrel, muzzle };
+  }
+
+  _buildHose() {
+    const group = new THREE.Group(); group.name = 'Handline'; group.visible = false;
+    const holder = new THREE.Group();
+    holder.position.set(1.3, 1.6, -2.1);
+    group.add(holder);
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.85, 8),
+      new THREE.MeshStandardMaterial({ color: 0x2f333a, roughness: 0.4, metalness: 0.7 }));
+    pipe.rotation.x = Math.PI / 2; pipe.position.z = -0.4; holder.add(pipe);
+    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.16, 0.3),
+      new THREE.MeshStandardMaterial({ color: 0x1c1f24, roughness: 0.8 }));
+    grip.position.set(0, -0.1, -0.1); holder.add(grip);
+    const nozzle = new THREE.Object3D(); nozzle.position.set(0, 0, -0.86); holder.add(nozzle);
+    return { group, holder, nozzle };
+  }
+
+  setAim(yaw, pitch) {
+    this.aimYaw = yaw; this.aimPitch = pitch;
+    // yaw is measured in the truck frame: the barrel points along -Z,
+    // so yaw = atan2(-dx, -dz); positive pitch aims up
+    this.monitor.yawNode.rotation.y = yaw;
+    this.monitor.pitchNode.rotation.x = pitch;
+    this.hose.holder.rotation.y = yaw * 0.85;
+    this.hose.holder.rotation.x = pitch * 0.9;
+  }
+
+  getStream(out) {
+    if (this.hoseDeployed) {
+      this.hose.nozzle.getWorldPosition(out.pos);
+      out.dir.set(0, 0, -1).applyQuaternion(this.hose.holder.getWorldQuaternion(_q)).normalize();
+    } else {
+      this.monitor.muzzle.getWorldPosition(out.pos);
+      out.dir.set(0, 0, -1).applyQuaternion(this.monitor.pitchNode.getWorldQuaternion(_q)).normalize();
+    }
+    return out;
+  }
+
+  setBeacons(on) {
+    this.beaconsOn = !!on;
+    if (!on) {
+      for (const b of [...this.beacons, ...this.blitzers]) {
+        for (const m of b.mats) m.emissiveIntensity = 0.1;
+      }
+    }
+  }
+
+  /** the roof monitor stays mounted; this toggles its water flow state */
+  setMonitorActive(on) {
+    this.monitorOn = !!on;
+    this.monitor.pivot.visible = true;
+  }
+
+  /** the hand line is only visible while it is deployed */
+  setHoseActive(on) {
+    this.hoseDeployed = !!on;
+    this.hose.group.visible = !!on;
+  }
+
+  setHeadlights(on) {
+    if (!this.headlights.length) {
+      for (const [x, z] of [[-0.95, -3.9], [0.95, -3.9]]) {
+        const l = new THREE.SpotLight(0xfff0d4, 0, 75, 0.66, 0.5, 1.2);
+        l.position.set(x, 1.3, z);
+        l.target.position.set(x * 1.5, 0, z - 28);
+        this.root.add(l); this.root.add(l.target);
+        this.headlights.push(l);
+      }
+    }
+    for (const l of this.headlights) l.intensity = on ? 4.2 : 0;
+  }
+
+  /** match visual wheels to physics wheels */
+  bindPhysics(vehicle) {
+    for (const w of this.wheels) {
+      const mp = this._modelPos(w.node);
+      const local = mp.clone().sub(this.comOffset);
+      let best = -1, bd = Infinity;
+      vehicle.wheels.forEach((p, j) => {
+        const d = p.localPos.distanceTo(local);
+        if (d < bd) { bd = d; best = j; }
+      });
+      w.physIndex = best;
+      // steer front wheels
+      const front = /FL|FR|VL|VR/i.test(w.id) || (bd < 0.4 && local.z < 0);
+      w.steer = front;
+    }
+  }
+
+  update(dt, vehicle, t) {
+    if (!this.ready) return;
+    // model root sits at the truck's ground origin (CoM is 0.7 m above it)
+    const off = _v.copy(this.comOffset).applyQuaternion(vehicle.quaternion);
+    this.root.position.copy(vehicle.position).sub(off);
+    this.root.quaternion.copy(vehicle.quaternion);
+
+    for (const w of this.wheels) {
+      const phys = vehicle.wheels[w.physIndex];
+      const spin = phys ? phys.spinAngle : 0;
+      const compression = phys ? phys.compression : REST_COMPRESSION;
+      const steer = phys ? phys.steerAngle : 0;
+      w.node.position.y = w.basePos.y + (compression - REST_COMPRESSION);
+      _e.set(spin, steer, 0, 'YXZ');
+      w.node.quaternion.copy(w.baseQuat).multiply(_q.setFromEuler(_e));
+    }
+
+    if (this.beaconsOn) {
+      const blink = Math.sin(t * 12) * 0.5 + 0.5;
+      for (const b of this.beacons) {
+        const on = 0.25 + blink * 3.4;
+        for (const m of b.mats) { m.emissive.copy(b.color); m.emissiveIntensity = on; }
+      }
+      const blink2 = Math.sin(t * 16 + 1.4) * 0.5 + 0.5;
+      for (const b of this.blitzers) {
+        const on = 0.2 + blink2 * 3.0;
+        for (const m of b.mats) { m.emissive.copy(b.color); m.emissiveIntensity = on; }
+      }
+    } else {
+      for (const b of [...this.beacons, ...this.blitzers]) {
+        for (const m of b.mats) m.emissiveIntensity = 0.1;
+      }
+    }
+  }
+
+  /* ══════ procedural fallback truck ══════ */
+  buildFallback() {
+    this.usedFallback = true;
+    this.model = new THREE.Group();
+    this.root.add(this.model);
+    const red = new THREE.MeshStandardMaterial({ color: 0xc41d24, roughness: 0.35, metalness: 0.3 });
+    const yellow = new THREE.MeshStandardMaterial({ color: 0xd8e02a, roughness: 0.4 });
+    const glass = new THREE.MeshStandardMaterial({ color: 0x14212b, roughness: 0.15, metalness: 0.6 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x1a1d22, roughness: 0.9 });
+
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.3, 2.7), red);
+    cab.position.set(0, 1.65, -2.5); cab.castShadow = true; this.model.add(cab);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.05, 5.1), red);
+    body.position.set(0, 1.5, 1.1); body.castShadow = true; this.model.add(body);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 0.12), glass);
+    win.position.set(0, 2.15, -3.85); this.model.add(win);
+    for (let i = 0; i < 5; i++) {
+      const chev = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.22, 0.22), yellow);
+      chev.position.set(0, 0.55 + i * 0.5, 3.7); this.model.add(chev);
+    }
+    const roller = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.7, 0.25), dark);
+    roller.position.set(0, 1.5, -3.05); this.model.add(roller);
+
+    // wheels
+    const tyre = new THREE.MeshStandardMaterial({ color: 0x121212, roughness: 0.95 });
+    const rim = new THREE.MeshStandardMaterial({ color: 0xb9bec4, roughness: 0.3, metalness: 0.85 });
+    const wpos = [[-0.901, 0.494, -2.542], [0.901, 0.494, -2.542], [-0.761, 0.498, 1.706], [0.761, 0.498, 1.706]];
+    const ids = ['FL', 'FR', 'RL', 'RR'];
+    wpos.forEach((p, i) => {
+      const g = new THREE.Group();
+      g.position.set(...p);
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.456, 0.456, 0.305, 18), tyre);
+      t.rotation.z = Math.PI / 2; g.add(t);
+      const r = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.32, 12), rim);
+      r.rotation.z = Math.PI / 2; g.add(r);
+      this.model.add(g);
+      const rec = this._registerWheel(g, ids[i], i < 2);
+      rec.basePos.set(...p);
+    });
+
+    // beacons
+    for (const x of [-0.7, 0.7]) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8),
+        new THREE.MeshStandardMaterial({ color: 0x1a3a8a, emissive: 0x2a6fff, emissiveIntensity: 0.2, roughness: 0.3 }));
+      b.position.set(x, 2.9, -2.5);
+      this.model.add(b);
+      this.beacons.push({ node: b, mats: [b.material], color: new THREE.Color(0x2a6fff), pos: b.position.clone(), phase: Math.random() * 6.28 });
+    }
+    const bb = new THREE.Box3().setFromObject(this.model);
+    this.monitor.pivot.position.set(0, bb.max.y - 0.1, 0.4);
+    this.ready = true;
+  }
+}

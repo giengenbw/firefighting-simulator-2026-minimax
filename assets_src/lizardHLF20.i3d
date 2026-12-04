@@ -1,0 +1,1622 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="lizardHLF20.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.13"/>
+  </Asset>
+
+  <Files>
+    <File fileId="60" filename="$data/shaders/glowShader.xml"/>
+    <File fileId="59" filename="$data/shaders/mirrorShader.xml"/>
+    <File fileId="5" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="50" filename="$data/shared/assets/camera03_normal.png"/>
+    <File fileId="51" filename="$data/shared/assets/camera03_vmask.png"/>
+    <File fileId="61" filename="$data/shared/assets/dashboardSymbols_diffuse.dds"/>
+    <File fileId="64" filename="$data/shared/assets/lights/lizard/rearLight08_normal.dds"/>
+    <File fileId="25" filename="$data/shared/assets/lights/lizard/sideMarker07Orange_emissive.dds"/>
+    <File fileId="24" filename="$data/shared/assets/lights/lizard/sideMarker07Red_emissive.dds"/>
+    <File fileId="23" filename="$data/shared/assets/lights/lizard/sideMarker07White_emissive.dds"/>
+    <File fileId="21" filename="$data/shared/assets/lights/lizard/sideMarker07_normal.dds"/>
+    <File fileId="49" filename="$data/shared/assets/reflectors/lizard/yellowRound_01.i3d"/>
+    <File fileId="48" filename="$data/shared/clearGlass_diffuse.dds"/>
+    <File fileId="20" filename="$data/shared/clearPlastic_diffuse.dds"/>
+    <File fileId="16" filename="$data/shared/default_normal.dds"/>
+    <File fileId="17" filename="$data/shared/default_vmask.dds"/>
+    <File fileId="35" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_diffuse.png"/>
+    <File fileId="34" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_normal.png"/>
+    <File fileId="33" filename="$data/shared/detailLibrary/calibrated/calibratedPaint_specular.png"/>
+    <File fileId="46" filename="$data/shared/detailLibrary/calibrated/grainSmall_specular.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="15" filename="$data/shared/detailLibrary/metallic/clear_diffuse.png"/>
+    <File fileId="18" filename="$data/shared/detailLibrary/metallic/clear_specular.png"/>
+    <File fileId="22" filename="$data/shared/detailLibrary/metallic/glass/glassHeadlight_specular.png"/>
+    <File fileId="42" filename="$data/shared/detailLibrary/metallic/metalGalvanized_diffuse.png"/>
+    <File fileId="41" filename="$data/shared/detailLibrary/metallic/metalGalvanized_normal.png"/>
+    <File fileId="40" filename="$data/shared/detailLibrary/metallic/metalGalvanized_specular.png"/>
+    <File fileId="14" filename="$data/shared/detailLibrary/metallic/silverBumpy_normal.png"/>
+    <File fileId="13" filename="$data/shared/detailLibrary/metallic/silverBumpy_specular.png"/>
+    <File fileId="28" filename="$data/shared/detailLibrary/metallic/steelTreadPlate_diffuse.png"/>
+    <File fileId="27" filename="$data/shared/detailLibrary/metallic/steelTreadPlate_normal.png"/>
+    <File fileId="26" filename="$data/shared/detailLibrary/metallic/steelTreadPlate_specular.png"/>
+    <File fileId="55" filename="$data/shared/detailLibrary/nonMetallic/fabric/fabric1_diffuse.png"/>
+    <File fileId="54" filename="$data/shared/detailLibrary/nonMetallic/fabric/fabric1_normal.png"/>
+    <File fileId="53" filename="$data/shared/detailLibrary/nonMetallic/fabric/fabric1_specular.png"/>
+    <File fileId="8" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.png"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.png"/>
+    <File fileId="44" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="43" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+    <File fileId="31" filename="$data/shared/detailLibrary/nonMetallic/reflector/reflector_diffuse.png"/>
+    <File fileId="30" filename="$data/shared/detailLibrary/nonMetallic/reflector/reflector_specular.png"/>
+    <File fileId="39" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubberBlack_diffuse.png"/>
+    <File fileId="38" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_normal.png"/>
+    <File fileId="37" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_specular.png"/>
+    <File fileId="2" filename="$data/shared/white_diffuse.png"/>
+    <File fileId="45" filename="$data/shared/window_diffuse.png"/>
+    <File fileId="52" filename="$data/shared/window_vmask.png"/>
+    <File fileId="62" filename="$data/vehicles/fendt/vario1000/vario1000Grid_diffuse.dds"/>
+    <File fileId="63" filename="$data/vehicles/fendt/vario1000/vario1000Grid_normal.dds"/>
+    <File fileId="36" filename="textures/body_vmask.dds"/>
+    <File fileId="32" filename="textures/carpaint_vmask.dds"/>
+    <File fileId="47" filename="textures/decalsFWGelb.dds"/>
+    <File fileId="19" filename="textures/emissiveLights.dds"/>
+    <File fileId="3" filename="textures/hlf20_normal.dds"/>
+    <File fileId="4" filename="textures/hlf20_vmask.dds"/>
+    <File fileId="56" filename="textures/interior_diffuse.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="camera03_chrome_mat" materialId="5" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="50"/>
+      <Glossmap fileId="51"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+    </Material>
+    <Material name="camera03_metalPaintedBlack_mat" materialId="6" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="50"/>
+      <Glossmap fileId="51"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+    <Material name="camera03_plasticPaintedBlack_mat" materialId="7" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="50"/>
+      <Glossmap fileId="51"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+    <Material name="dashboardSymbols_mat" materialId="8" alphaBlending="true" customShaderId="60" customShaderVariation="staticLight">
+      <Texture fileId="61"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <CustomParameter name="baseColor" value="0.05 0.05 0.05 0"/>
+    </Material>
+    <Material name="decalSkinOrange" materialId="9" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="colorScale" value="0.8 0.6 0"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.5"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.85"/>
+    </Material>
+    <Material name="default" materialId="10" diffuseColor="0.501961 0.501961 0.501961 1">
+    </Material>
+    <Material name="dirt_metal_black" materialId="11" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+    <Material name="dirt_metal_bumpy" materialId="12" customShaderId="5">
+      <Texture fileId="2"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="13"/>
+      <Custommap name="detailNormal" fileId="14"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="0.7379 0.7454 0.7529"/>
+    </Material>
+    <Material name="dirt_metal_checkerplate" materialId="13" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="26"/>
+      <Custommap name="detailNormal" fileId="27"/>
+      <Custommap name="detailDiffuse" fileId="28"/>
+    </Material>
+    <Material name="dirt_metal_red" materialId="14" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="1 0 0"/>
+    </Material>
+    <Material name="dirt_metal_white" materialId="15" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.1"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.2"/>
+    </Material>
+    <Material name="dirt_metal_white" materialId="16" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.1"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.2"/>
+    </Material>
+    <Material name="dirt_metal_yellow" materialId="17" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0.5 0.5 0"/>
+    </Material>
+    <Material name="dirt_plastic_black" materialId="18" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+    <Material name="dirt_plastic_red" materialId="19" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="1 0 0"/>
+    </Material>
+    <Material name="dirt_reflector_orange" materialId="20" customShaderId="5" customShaderVariation="reflector">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="30"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="31"/>
+      <CustomParameter name="colorScale" value="0.8 0.6 0"/>
+      <CustomParameter name="clearCoatIntensity" value="0.25"/>
+      <CustomParameter name="clearCoatSmoothness" value="1"/>
+    </Material>
+    <Material name="dirt_rubber" materialId="21" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailSpecular" fileId="37"/>
+      <Custommap name="detailNormal" fileId="38"/>
+      <Custommap name="detailDiffuse" fileId="39"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="dirt_UV_Body" materialId="22" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="36"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="colorScale" value="0.457 0 0"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.5"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.85"/>
+    </Material>
+    <Material name="dirt_UV_Carpaint" materialId="23" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="32"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="colorScale" value="0.456 0 0"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.5"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.85"/>
+    </Material>
+    <Material name="fabric_black" materialId="24" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="53"/>
+      <Custommap name="detailNormal" fileId="54"/>
+      <Custommap name="detailDiffuse" fileId="55"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+      <CustomParameter name="porosity" value="1"/>
+    </Material>
+    <Material name="fabric_blue" materialId="25" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="53"/>
+      <Custommap name="detailNormal" fileId="54"/>
+      <Custommap name="detailDiffuse" fileId="55"/>
+      <CustomParameter name="colorScale" value="0 0 0.5"/>
+      <CustomParameter name="porosity" value="1"/>
+    </Material>
+    <Material name="fabric_red" materialId="26" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="53"/>
+      <Custommap name="detailNormal" fileId="54"/>
+      <Custommap name="detailDiffuse" fileId="55"/>
+      <CustomParameter name="colorScale" value="0.6 0 0"/>
+      <CustomParameter name="porosity" value="1"/>
+    </Material>
+    <Material name="fabric_white" materialId="27" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="53"/>
+      <Custommap name="detailNormal" fileId="54"/>
+      <Custommap name="detailDiffuse" fileId="55"/>
+      <CustomParameter name="colorScale" value="0.5 0.5 0.5"/>
+      <CustomParameter name="porosity" value="1"/>
+    </Material>
+    <Material name="fabric_yellow" materialId="28" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="53"/>
+      <Custommap name="detailNormal" fileId="54"/>
+      <Custommap name="detailDiffuse" fileId="55"/>
+      <CustomParameter name="colorScale" value="0.4 0.4 0"/>
+      <CustomParameter name="porosity" value="1"/>
+    </Material>
+    <Material name="fanMat" materialId="29" customShaderId="5">
+      <Texture fileId="62"/>
+      <Normalmap fileId="63"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+    <Material name="glass_clear" materialId="30" alphaBlending="true" customShaderId="5">
+      <Texture fileId="48"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="glass_orange" materialId="31" alphaBlending="true" customShaderId="5">
+      <Texture fileId="20"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="1 0.25 0"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="glass_red_normal" materialId="32" alphaBlending="true" customShaderId="5">
+      <Texture fileId="20"/>
+      <Normalmap fileId="21"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="1 0 0"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="glass_window" materialId="33" alphaBlending="true" customShaderId="5">
+      <Texture fileId="45"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="46"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+    </Material>
+    <Material name="interiorTexMat" materialId="34" customShaderId="5">
+      <Texture fileId="56"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="46"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+    </Material>
+    <Material name="interiorTexMatGlow" materialId="35" customShaderId="60" customShaderVariation="staticLight">
+      <Texture fileId="56"/>
+      <Glossmap fileId="17"/>
+    </Material>
+    <Material name="interiorTexMatGlow2" materialId="36" customShaderId="60" customShaderVariation="staticLight">
+      <Texture fileId="56"/>
+      <Glossmap fileId="17"/>
+      <CustomParameter name="lightControl" value="0.2"/>
+    </Material>
+    <Material name="interiorWarningHazardMat" materialId="37" customShaderId="60" customShaderVariation="staticLight">
+      <Texture fileId="56"/>
+      <Glossmap fileId="17"/>
+      <CustomParameter name="lightControl" value="0"/>
+    </Material>
+    <Material name="lambert1" materialId="38" diffuseColor="0.447059 0.447059 0.447059 1">
+    </Material>
+    <Material name="metal_black" materialId="39" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+    <Material name="metal_blue" materialId="40" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0 0 0.5"/>
+    </Material>
+    <Material name="metal_bumpy" materialId="41" customShaderId="5">
+      <Texture fileId="2"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="13"/>
+      <Custommap name="detailNormal" fileId="14"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="0.7379 0.7454 0.7529"/>
+    </Material>
+    <Material name="metal_checkerplate" materialId="42" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="26"/>
+      <Custommap name="detailNormal" fileId="27"/>
+      <Custommap name="detailDiffuse" fileId="28"/>
+    </Material>
+    <Material name="metal_chrome" materialId="43" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+    </Material>
+    <Material name="metal_chrome_orange" materialId="44" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="1 0.25 0"/>
+    </Material>
+    <Material name="metal_chrome_red" materialId="45" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="1 0 0"/>
+    </Material>
+    <Material name="metal_galvanized" materialId="46" customShaderId="5">
+      <Texture fileId="2"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="40"/>
+      <Custommap name="detailNormal" fileId="41"/>
+      <Custommap name="detailDiffuse" fileId="42"/>
+    </Material>
+    <Material name="metal_green" materialId="47" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0 0.2 0"/>
+    </Material>
+    <Material name="metal_red" materialId="48" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="1 0 0"/>
+    </Material>
+    <Material name="metal_white" materialId="49" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.1"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.2"/>
+    </Material>
+    <Material name="metal_yellow" materialId="50" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="colorScale" value="0.5 0.5 0"/>
+    </Material>
+    <Material name="mirrorMat" materialId="51" diffuseColor="0 0 0 1" specularColor="0 1 1" customShaderId="59">
+      <Reflectionmap lodDistanceScaling="0.5" viewDistanceScaling="0.5" type="planar" scaling="1" refractiveIndex="10" bumpScale="0.1" shapesObjectMask="4294967295" lightsObjectMask="4294967295"/>
+      <CustomParameter name="reflectionScale" value="2"/>
+    </Material>
+    <Material name="plastic_black" materialId="52" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+    <Material name="plastic_blue" materialId="53" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="53"/>
+      <Custommap name="detailNormal" fileId="54"/>
+      <Custommap name="detailDiffuse" fileId="55"/>
+      <CustomParameter name="colorScale" value="0 0 0.8"/>
+      <CustomParameter name="porosity" value="1"/>
+    </Material>
+    <Material name="plastic_dark_green" materialId="54" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="0 0.1 0"/>
+    </Material>
+    <Material name="plastic_gray" materialId="55" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="0.1 0.1 0.1"/>
+    </Material>
+    <Material name="plastic_lighter_gray" materialId="56" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="0.2 0.2 0.2"/>
+    </Material>
+    <Material name="plastic_orange" materialId="57" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="1 0.25 0"/>
+    </Material>
+    <Material name="plastic_red" materialId="58" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="1 0 0"/>
+    </Material>
+    <Material name="plastic_white" materialId="59" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+    </Material>
+    <Material name="plastic_yellow" materialId="60" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="43"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="44"/>
+      <CustomParameter name="colorScale" value="0.5 0.5 0"/>
+    </Material>
+    <Material name="reflector_orange" materialId="61" customShaderId="5" customShaderVariation="reflector">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="30"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="31"/>
+      <CustomParameter name="colorScale" value="0.8 0.6 0"/>
+      <CustomParameter name="clearCoatIntensity" value="0.25"/>
+      <CustomParameter name="clearCoatSmoothness" value="1"/>
+    </Material>
+    <Material name="reflector_red" materialId="62" customShaderId="5" customShaderVariation="reflector">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="30"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="31"/>
+      <CustomParameter name="colorScale" value="0.8 0 0"/>
+      <CustomParameter name="clearCoatIntensity" value="0.25"/>
+      <CustomParameter name="clearCoatSmoothness" value="1"/>
+    </Material>
+    <Material name="rubber" materialId="63" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="37"/>
+      <Custommap name="detailNormal" fileId="38"/>
+      <Custommap name="detailDiffuse" fileId="39"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="statics_glass_blue" materialId="64" alphaBlending="true" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="20"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="19"/>
+      <CustomParameter name="colorScale" value="0 0.1 1"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="statics_glass_clear" materialId="65" alphaBlending="true" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="48"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="19"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="statics_glass_clear_normal" materialId="66" alphaBlending="true" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="20"/>
+      <Normalmap fileId="21"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="23"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="statics_glass_orange_normal" materialId="67" alphaBlending="true" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="20"/>
+      <Normalmap fileId="21"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="25"/>
+      <CustomParameter name="colorScale" value="1 0.25 0"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="statics_glass_red_normal" materialId="68" alphaBlending="true" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="20"/>
+      <Normalmap fileId="21"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="24"/>
+      <CustomParameter name="colorScale" value="1 0 0"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="statics_glass_white" materialId="69" alphaBlending="true" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="20"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="19"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="statics_glass_white_normal" materialId="70" alphaBlending="true" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="20"/>
+      <Normalmap fileId="64"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="22"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="19"/>
+      <CustomParameter name="smoothnessScale" value="0.94"/>
+      <CustomParameter name="metalnessScale" value="0.4"/>
+    </Material>
+    <Material name="statics_metal_chrome" materialId="71" customShaderId="5" customShaderVariation="staticLight">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <Custommap name="lightsIntensity" fileId="19"/>
+    </Material>
+    <Material name="UnnamedMaterial" materialId="72" diffuseColor="0 0 0 1" specularColor="0 1 1" customShaderId="59" customShaderVariation="useCustomReflectionCamera">
+      <Reflectionmap lodDistanceScaling="0.5" viewDistanceScaling="0.5" type="planar" scaling="1" refractiveIndex="10" bumpScale="0.1" shapesObjectMask="4294967295" lightsObjectMask="4294967295"/>
+      <CustomParameter name="reflectionScale" value="2"/>
+    </Material>
+    <Material name="UV_Body" materialId="73" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="colorScale" value="0.457 0 0"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.5"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.85"/>
+    </Material>
+    <Material name="UV_Carpaint" materialId="74" customShaderId="5">
+      <Texture fileId="2"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="33"/>
+      <Custommap name="detailNormal" fileId="34"/>
+      <Custommap name="detailDiffuse" fileId="35"/>
+      <CustomParameter name="colorScale" value="0.456 0 0"/>
+      <CustomParameter name="smoothnessScale" value="0.85"/>
+      <CustomParameter name="clearCoatIntensity" value="0.5"/>
+      <CustomParameter name="clearCoatSmoothness" value="0.85"/>
+    </Material>
+    <Material name="UV_Decals" materialId="75" alphaBlending="true" customShaderId="5">
+      <Texture fileId="47"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="17"/>
+      <Custommap name="detailSpecular" fileId="46"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+    </Material>
+    <Material name="window_metalPainted_mat" materialId="76" alphaBlending="true" customShaderId="5">
+      <Texture fileId="45"/>
+      <Normalmap fileId="16"/>
+      <Glossmap fileId="52"/>
+      <Custommap name="detailSpecular" fileId="6"/>
+      <Custommap name="detailNormal" fileId="7"/>
+      <Custommap name="detailDiffuse" fileId="8"/>
+      <CustomParameter name="alphaBlendingClipThreshold" value="0"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="lizardHLF20.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="lizardHLF20_main_component1" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="300" nodeId="505" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="10">
+      <TransformGroup name="wheels" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" nodeId="506">
+        <Shape name="wheel_VL" translation="0.901349 0.493581 2.54235" rotation="3.79559e-05 0 -0.000483018" shapeId="2" nodeId="507" castsShadows="true" receiveShadows="true" materialIds="11">
+          <TransformGroup name="wheel_VL_rot" translation="0.245 0.00415069 -0.000170708" rotation="-3.7566e-05 1.98066e-09 0.000477589" nodeId="508"/>
+          <Shape name="spurstange" translation="-0.0440219 -0.130839 -0.233609" rotation="5.429e-06 -90 0" shapeId="3" nodeId="509" castsShadows="true" receiveShadows="true" materialIds="11">
+            <Shape name="front_axle_detail_1" shapeId="4" nodeId="510" castsShadows="true" receiveShadows="true" materialIds="11"/>
+          </Shape>
+          <Shape name="left_steering_knuckle_aluminum.001" translation="-0.901345 -0.49359 -2.54224" rotation="-3.89898e-07 -1.66393e-09 5.429e-06" shapeId="5" nodeId="511" castsShadows="true" receiveShadows="true" materialIds="11">
+            <Shape name="right_steering_knuckle_metal_2" shapeId="6" nodeId="512" castsShadows="true" receiveShadows="true" materialIds="12"/>
+          </Shape>
+        </Shape>
+        <Shape name="wheel_VR" translation="-0.900996 0.493596 2.54235" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="7" nodeId="513" castsShadows="true" receiveShadows="true" materialIds="11">
+          <TransformGroup name="wheel_VR_rot" translation="-0.245 0.0041309 -0.000170708" rotation="-3.7566e-05 1.98066e-09 0.000477589" nodeId="514"/>
+          <TransformGroup name="spurstangeREF" translation="0.0440001 -0.130839 -0.233609" rotation="3.41388e-32 1.78906e-15 -1.09332e-15" nodeId="515"/>
+          <Shape name="left_steering_knuckle_aluminum.002" translation="0.901 -0.49359 -2.54224" rotation="3.41388e-32 1.78906e-15 -1.09332e-15" shapeId="8" nodeId="516" castsShadows="true" receiveShadows="true" materialIds="11">
+            <Shape name="right_steering_knuckle_metal_2.001" shapeId="9" nodeId="517" castsShadows="true" receiveShadows="true" materialIds="12"/>
+          </Shape>
+        </Shape>
+        <TransformGroup name="wheel_HL" translation="0.761 0.497737 -1.70588" nodeId="518">
+          <TransformGroup name="wheel_HL_rot" translation="0 0 -2.2422e-08" rotation="0 -0 1.29862e-15" nodeId="519"/>
+        </TransformGroup>
+        <TransformGroup name="wheel_HR" translation="-0.761 0.497733 -1.70586" nodeId="520">
+          <TransformGroup name="wheel_HR_rot" translation="0 0 -2.24904e-08" rotation="0 -0 1.29862e-15" nodeId="521"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="lights" translation="-1.23691e-10 0 -6.07967e-06" rotation="-3.7566e-05 1.66753e-09 -2.08441e-09" nodeId="522">
+        <TransformGroup name="statics" nodeId="523">
+          <Shape name="FrontLightsCompound" translation="1.23691e-10 -3.98614e-12 6.07967e-06" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" shapeId="10" nodeId="524" castsShadows="true" receiveShadows="true" materialIds="71"/>
+          <Shape name="TurnSideLightsCompound" translation="1.23691e-10 -3.98614e-12 6.07967e-06" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" shapeId="11" nodeId="525" castsShadows="true" receiveShadows="true" materialIds="71"/>
+          <Shape name="BackLightsCompound" translation="1.23691e-10 -3.98614e-12 6.07967e-06" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" shapeId="12" nodeId="526" castsShadows="true" receiveShadows="true" materialIds="66,68,67"/>
+          <Shape name="UmfeldSide" translation="1.23691e-10 -3.98614e-12 6.07967e-06" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" shapeId="13" nodeId="527" castsShadows="true" receiveShadows="true" materialIds="69"/>
+          <Shape name="UmfeldBack" translation="1.23691e-10 -3.98614e-12 6.07967e-06" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" shapeId="14" nodeId="528" castsShadows="true" receiveShadows="true" materialIds="69"/>
+        </TransformGroup>
+        <TransformGroup name="reallights" nodeId="529">
+          <Light name="light_lowbeam_front_high" translation="0.944472 0.742017 3.96077" rotation="-170 -0 -9.93911e-17" nodeId="530" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="35" coneAngle="70" dropOff="5">
+            <Light name="light_highbeam" translation="-1.88847 0 1.49012e-08" rotation="0 9.93923e-17 7.45442e-17" nodeId="531" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="35" coneAngle="70" dropOff="5"/>
+          </Light>
+          <Light name="light_lowbeam_back_high" translation="1.19 1.27325 -3.85576" rotation="-14 -0 0" nodeId="532" type="spot" color="1 0 0" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="2.85" coneAngle="100" dropOff="5">
+            <Light name="light_lowbeam_back" translation="-2.38 1.19209e-07 -5.96046e-08" rotation="0 -0 -1.73937e-16" nodeId="533" type="spot" color="1 0 0" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="2.85" coneAngle="100" dropOff="5"/>
+          </Light>
+          <Light name="light_turnLeft" translation="1.146 0.734908 3.85079" rotation="170 -37.2544 180" nodeId="534" type="spot" color="0.878431 0.392157 0" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="1.8" coneAngle="100" dropOff="5">
+            <Light name="light_turnLeft" translation="-4.69861 -0.647741 6.08346" rotation="143.241 36.5953 172.477" nodeId="535" type="spot" color="0.878431 0.392157 0" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="2.8" coneAngle="100" dropOff="5"/>
+          </Light>
+          <Light name="light_turnRight" translation="-1.146 0.734908 3.85079" rotation="170 37.254 180" nodeId="536" type="spot" color="0.878431 0.392157 0" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="1.8" coneAngle="100" dropOff="5">
+            <Light name="light_turnRight" translation="4.6985 -0.647754 6.08355" rotation="143.241 -36.5949 -172.477" nodeId="537" type="spot" color="0.878431 0.392157 0" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="2.8" coneAngle="100" dropOff="5"/>
+          </Light>
+          <Light name="light_highbeam_high" translation="0.791184 0.753014 3.9583" rotation="-170 -0 -9.93911e-17" nodeId="538" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="50" coneAngle="80" dropOff="5">
+            <Light name="light_lowbeam_front" translation="-1.58218 5.96046e-08 5.96046e-08" rotation="0 9.93923e-17 7.45442e-17" nodeId="539" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="50" coneAngle="80" dropOff="5"/>
+          </Light>
+          <Light name="light_reverselight_high" translation="1.23582 0.931983 -3.85139" rotation="-18.016 -0 0" nodeId="540" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="2" coneAngle="120" dropOff="5">
+            <Light name="light_reverselight" translation="-2.47182 -5.96046e-08 -5.96046e-08" rotation="0 -0 9.93923e-17" nodeId="541" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="2" coneAngle="120" dropOff="5"/>
+          </Light>
+          <Light name="light_KZ_high" translation="-0.862816 1.9708 -3.97251" rotation="90 -5.00896e-06 -180" nodeId="542" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="0.3" coneAngle="150" dropOff="5"/>
+          <Light name="light_umfeldSide" translation="1.55766 2.69358 -1.80514" rotation="-38 -90 0" nodeId="543" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="15" coneAngle="120" dropOff="5">
+            <Light name="light_umfeldSide" translation="2.33275e-07 -1.91819 2.45517" rotation="104 -1.86588e-05 -180" nodeId="544" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="15" coneAngle="120" dropOff="5"/>
+            <Light name="light_umfeldSide" translation="-1.89402 -0.958989 1.22745" rotation="52 52 90" nodeId="545" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="12" coneAngle="100" dropOff="5"/>
+          </Light>
+          <Light name="light_lowbeam_front_low" translation="-3.3778e-12 0.742017 4.07683" rotation="-170 -0 -9.93911e-17" nodeId="546" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="35" coneAngle="70" dropOff="5"/>
+          <Light name="light_highbeam_low" translation="-3.3778e-12 0.753014 4.07436" rotation="-170 -0 -9.93911e-17" nodeId="547" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="80" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="50" coneAngle="80" dropOff="5"/>
+        </TransformGroup>
+        <TransformGroup name="shared" translation="0 -4.49985e-21 -3.59989e-21" rotation="0 -0 -9.93911e-17" nodeId="548">
+          <TransformGroup name="sideMarker09Orange" translation="1.29249 0.742404 0.330118" rotation="0 3.757e-05 -90" nodeId="549"/>
+          <TransformGroup name="sideMarker09Orange" translation="-1.292 0.742404 0.330118" rotation="180 0 -90" nodeId="550"/>
+          <TransformGroup name="sideMarker09Orange" translation="1.29249 0.742405 -1.0102" rotation="0 3.757e-05 -90" nodeId="551"/>
+          <TransformGroup name="sideMarker09Orange" translation="-1.292 0.742405 -1.0102" rotation="180 3.757e-05 -90" nodeId="552"/>
+          <TransformGroup name="sideMarker09Orange" translation="1.29273 0.742406 -2.4226" rotation="0 3.757e-05 -90" nodeId="553"/>
+          <TransformGroup name="sideMarker09Orange" translation="-1.293 0.742406 -2.4226" rotation="180 3.757e-05 -90" nodeId="554"/>
+          <TransformGroup name="sideMarker09Orange" translation="1.30378 0.905728 -3.71718" rotation="0 3.757e-05 -90" nodeId="555"/>
+          <TransformGroup name="sideMarker09Orange" translation="-1.304 0.905728 -3.71718" rotation="180 3.757e-05 -90" nodeId="556"/>
+          <TransformGroup name="plateNumberLight02" translation="-0.864045 1.99321 -3.92115" rotation="-90 5.12757e-05 -180" nodeId="557"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="cameras" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" nodeId="558">
+        <TransformGroup name="outdoorCameraTarget" translation="0 1.2 0" rotation="-24 180 0" nodeId="559">
+          <Camera name="outdoorCamera" translation="0 0 10" nodeId="560" fov="60" nearClip="0.1" farClip="10000" orthographicHeight="1"/>
+        </TransformGroup>
+        <TransformGroup name="cameraRaycastNode1" translation="-6.32826e-11 0 3.3865" nodeId="561"/>
+        <TransformGroup name="cameraRaycastNode2" translation="-8.23288e-07 3.28355 2.06527" rotation="0 -4.99675e-06 0" nodeId="562"/>
+        <TransformGroup name="cameraRaycastNode3" translation="-4.64249e-07 3.1598 -3.92151" rotation="0 -4.99675e-06 0" nodeId="563"/>
+        <Camera name="rearDriveCamera" translation="7.24506e-06 2.85 -3.76473" rotation="-48 0 0" nodeId="564" fov="100" nearClip="0.1" farClip="1000" orthographicHeight="1"/>
+      </TransformGroup>
+      <TransformGroup name="steeringWheel" translation="0.607504 1.98484 2.297" rotation="-143.195 5.73977e-07 179.122" nodeId="565"/>
+      <TransformGroup name="visuals" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" nodeId="566">
+        <TransformGroup name="HLF20" nodeId="567">
+          <TransformGroup name="animations" translation="0 0 -4.47921e-17" rotation="0 -0 1.29862e-15" nodeId="568">
+            <TransformGroup name="Ladder" translation="9.72967e-19 0.045 0.157" rotation="0 -0 1.29862e-15" nodeId="569">
+              <Shape name="Ladder1" translation="0.831471 2.14684 -3.86013" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="15" nodeId="570" castsShadows="true" receiveShadows="true" materialIds="41">
+                <Shape name="LadderMain" translation="8.9407e-07 0.25581 0" shapeId="16" nodeId="571" castsShadows="true" receiveShadows="true" materialIds="13,12">
+                  <TransformGroup name="IC" translation="-1.0832e-10 -1.03088 -0.0814424" rotation="0 180 -1.09332e-15" nodeId="572"/>
+                  <Shape name="colPart" translation="1.80079e-08 -1.18798 -0.055266" shapeId="17" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="573" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+                </Shape>
+              </Shape>
+              <Shape name="Ladder2" translation="0.831464 1.1947 -3.86013" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="18" nodeId="574" castsShadows="true" receiveShadows="true" materialIds="41"/>
+            </TransformGroup>
+            <TransformGroup name="HoseReel" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="575">
+              <TransformGroup name="visuals" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="576">
+                <Shape name="Cube.082" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="19" nodeId="577" castsShadows="true" receiveShadows="true" materialIds="11"/>
+                <Shape name="Cylinder.004" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="20" nodeId="578" castsShadows="true" receiveShadows="true" materialIds="12"/>
+              </TransformGroup>
+              <TransformGroup name="left" translation="-2.498e-16 -2.1684e-18 1.44757e-24" rotation="0 1.78906e-15 -1.23224e-21" nodeId="579">
+                <Shape name="rot_left" translation="1.02295 0.535587 -3.88052" rotation="0 -0 -1.09332e-15" shapeId="21" nodeId="580" castsShadows="true" receiveShadows="true" materialIds="11"/>
+                <Shape name="rot_right" translation="0.23151 0.535587 -3.88052" rotation="0 -0 -1.09332e-15" shapeId="22" nodeId="581" castsShadows="true" receiveShadows="true" materialIds="11"/>
+                <TransformGroup name="reelAttacherJoint" translation="0.627 0.729927 -4.0651" rotation="0 90 2.78633e-06" nodeId="582"/>
+              </TransformGroup>
+              <TransformGroup name="right" rotation="0 4.97802e-07 2.92559e-06" nodeId="583">
+                <Shape name="rot_left" translation="-0.231476 0.535587 -3.88052" rotation="2.54184e-14 -4.97802e-07 -2.92559e-06" shapeId="23" nodeId="584" castsShadows="true" receiveShadows="true" materialIds="11"/>
+                <Shape name="rot_right" translation="-1.02295 0.535587 -3.88052" rotation="2.54184e-14 -4.97802e-07 -2.92559e-06" shapeId="24" nodeId="585" castsShadows="true" receiveShadows="true" materialIds="11"/>
+                <TransformGroup name="reelAttacherJoint" translation="-0.627 0.729927 -4.0651" rotation="1.20994e-15 90 -1.39261e-07" nodeId="586"/>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="Trittbretter" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="587">
+              <TransformGroup name="TB_LV" translation="1.20854 0.312188 -0.349905" rotation="-1.89576e-22 1.89576e-22 0" nodeId="588">
+                <Shape name="Cube.130" translation="-1.20854 -0.312188 0.349905" rotation="1.89576e-22 1.78906e-15 -1.09332e-15" shapeId="25" nodeId="589" castsShadows="true" receiveShadows="true" materialIds="20,23,22,12,16,11">
+                  <Shape name="Cube.241" translation="1.52073 -0.896352 8.52215e-17" rotation="-1.78906e-15 1.78906e-15 90" shapeId="26" nodeId="590" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                </Shape>
+                <TransformGroup name="IC" translation="0.0958936 0.65106 5.53131e-05" rotation="-3.22279e-21 90 0" nodeId="591"/>
+                <TransformGroup name="IC" translation="0.0343939 0.65106 5.52931e-05" rotation="-3.22279e-21 -90 0" nodeId="592"/>
+                <Shape name="colPart" translation="0.0655216 0.362605 3.33867e-21" rotation="-5.89877e-19 -6.18396e-18 0" shapeId="27" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="593" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+              </TransformGroup>
+              <TransformGroup name="TB_RV" translation="-1.20854 0.312188 -0.349905" nodeId="594">
+                <Shape name="Cube.138" translation="1.20854 -0.312188 0.349905" rotation="3.41388e-32 1.78906e-15 -1.09332e-15" shapeId="28" nodeId="595" castsShadows="true" receiveShadows="true" materialIds="11,12,23,22,16,20">
+                  <Shape name="Cube.242" translation="-1.52073 -0.896352 -8.52215e-17" rotation="1.78906e-15 1.78906e-15 -90" shapeId="29" nodeId="596" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                </Shape>
+                <TransformGroup name="IC" translation="-0.096 0.65106 5.53131e-05" rotation="-3.22279e-21 -90 0" nodeId="597"/>
+                <TransformGroup name="IC" translation="-0.034 0.65106 5.52931e-05" rotation="-3.22279e-21 90 0" nodeId="598"/>
+                <Shape name="colPart" translation="-0.066 0.362605 3.33867e-21" rotation="-5.89877e-19 -6.18396e-18 0" shapeId="27" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="599" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+              </TransformGroup>
+              <TransformGroup name="TB_LH" translation="1.20854 0.312188 -2.91463" rotation="-2.46449e-21 2.3697e-23 0" nodeId="600">
+                <Shape name="Cube.068" translation="-1.20854 -0.312188 2.91463" rotation="2.46449e-21 1.78906e-15 -1.09332e-15" shapeId="30" nodeId="601" castsShadows="true" receiveShadows="true" materialIds="22,23,12,16,11,20">
+                  <Shape name="Cube.239" translation="1.52073 -0.896352 4.74848e-17" rotation="-1.78906e-15 1.78906e-15 90" shapeId="31" nodeId="602" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                </Shape>
+                <TransformGroup name="IC" translation="0.0958936 0.65106 5.53131e-05" rotation="-3.22279e-21 90 0" nodeId="603"/>
+                <TransformGroup name="IC" translation="0.0343939 0.65106 5.52931e-05" rotation="-3.22279e-21 -90 0" nodeId="604"/>
+                <Shape name="colPart" translation="0.0655216 0.362605 3.33867e-21" rotation="-5.89877e-19 -6.18396e-18 0" shapeId="32" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="605" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+              </TransformGroup>
+              <TransformGroup name="TB_RH" translation="-1.20854 0.312188 -2.91463" nodeId="606">
+                <Shape name="Cube.004" translation="1.20854 -0.312188 2.91463" rotation="3.41388e-32 1.78906e-15 -1.09332e-15" shapeId="33" nodeId="607" castsShadows="true" receiveShadows="true" materialIds="12,16,11,23,22,20">
+                  <Shape name="Cube.243" translation="-1.52073 -0.896352 -8.52215e-17" rotation="1.78906e-15 1.78906e-15 -90" shapeId="34" nodeId="608" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                </Shape>
+                <TransformGroup name="IC" translation="-0.096 0.65106 5.53131e-05" rotation="-3.22279e-21 -90 0" nodeId="609"/>
+                <TransformGroup name="IC" translation="-0.034 0.65106 5.52931e-05" rotation="-3.22279e-21 90 0" nodeId="610"/>
+                <Shape name="colPart" translation="-0.066 0.362605 3.33867e-21" rotation="-5.89877e-19 -6.18396e-18 0" shapeId="32" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="611" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="Rolltore" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="612">
+              <TransformGroup name="Rolltor_LV" translation="1.2199 2.75395 -0.350166" rotation="0 -0 2.25328" nodeId="613">
+                <Shape name="RT_Scale" shapeId="35" nodeId="614" castsShadows="true" receiveShadows="true" materialIds="46">
+                  <Shape name="Cube.069" shapeId="36" nodeId="615" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <Shape name="ExtraDesign" translation="-1.32723 -2.70386 0.350166" rotation="-5.92424e-24 1.78906e-15 -2.25328" shapeId="37" visibility="false" clipDistance="50" nodeId="616" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                </Shape>
+                <Shape name="RT_Griff" translation="0.028 -1.729 0" shapeId="38" nodeId="617" castsShadows="true" receiveShadows="true" materialIds="41,52">
+                  <Shape name="Cube.177" translation="-1.31606 -1.02779 0.349759" shapeId="39" nodeId="618" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <TransformGroup name="IC" translation="0.019223 0.00295615 0.000316292" rotation="2.25328 90 0" nodeId="619"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="Rolltor_RV" translation="-1.22 2.75395 -0.350166" rotation="0 -0 -2.253" nodeId="620">
+                <Shape name="RT_Scale" shapeId="40" nodeId="621" castsShadows="true" receiveShadows="true" materialIds="46">
+                  <Shape name="Cube.167" shapeId="41" nodeId="622" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <Shape name="ExtraDesign" translation="1.32732 -2.70386 0.350166" rotation="0 1.78906e-15 2.253" shapeId="42" visibility="false" clipDistance="50" nodeId="623" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                </Shape>
+                <Shape name="RT_Griff" translation="-0.0281268 -1.7286 0.000406981" shapeId="43" nodeId="624" castsShadows="true" receiveShadows="true" materialIds="41,52">
+                  <Shape name="Cube.181" translation="1.31606 -1.02779 0.349759" shapeId="44" nodeId="625" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <TransformGroup name="IC" translation="-0.019 0.00295615 0.000316292" rotation="2.25328 -90 0" nodeId="626"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="Rolltor_LM" translation="1.2199 2.77214 -1.71594" rotation="0 -0 2.25328" nodeId="627">
+                <Shape name="RT_Scale" shapeId="45" nodeId="628" castsShadows="true" receiveShadows="true" materialIds="46">
+                  <Shape name="Cube.165" shapeId="46" nodeId="629" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <Shape name="ExtraDesign" translation="-1.32795 -2.72203 1.71594" rotation="-5.92424e-24 1.78906e-15 -2.25328" shapeId="47" visibility="false" clipDistance="50" nodeId="630" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                </Shape>
+                <Shape name="RT_Griff" translation="0.034 -1.582 6.00815e-05" shapeId="48" nodeId="631" castsShadows="true" receiveShadows="true" materialIds="41,52">
+                  <Shape name="Cube.179" translation="-1.31595 -1.19261 1.71588" shapeId="49" nodeId="632" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <TransformGroup name="IC" translation="0.019223 0.00295615 0.000316292" rotation="2.25328 90 0" nodeId="633"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="Rolltor_RM" translation="-1.22 2.77214 -1.71594" rotation="0 -0 -2.253" nodeId="634">
+                <Shape name="RT_Scale" shapeId="50" nodeId="635" castsShadows="true" receiveShadows="true" materialIds="46">
+                  <Shape name="Cube.176" shapeId="51" nodeId="636" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <Shape name="ExtraDesign" translation="1.32804 -2.72204 1.71594" rotation="0 1.78906e-15 2.253" shapeId="52" visibility="false" clipDistance="50" nodeId="637" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                </Shape>
+                <Shape name="RT_Griff" translation="-0.0337812 -1.58208 6.00815e-05" shapeId="53" nodeId="638" castsShadows="true" receiveShadows="true" materialIds="41,52">
+                  <Shape name="Cube.182" translation="1.31595 -1.19261 1.71588" shapeId="54" nodeId="639" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <TransformGroup name="IC" translation="-0.019 0.00295615 0.000316292" rotation="2.25328 -90 0" nodeId="640"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="Rolltor_LH" translation="1.2199 2.75395 -3.03419" rotation="0 -0 2.25328" nodeId="641">
+                <Shape name="RT_Scale" shapeId="55" nodeId="642" castsShadows="true" receiveShadows="true" materialIds="46">
+                  <Shape name="Cube.168" shapeId="56" nodeId="643" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <Shape name="ExtraDesign" translation="-1.32723 -2.70386 3.03419" rotation="-5.92424e-24 1.78906e-15 -2.25328" shapeId="57" visibility="false" clipDistance="50" nodeId="644" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                </Shape>
+                <Shape name="RT_Griff" translation="0.028 -1.726 -1.00136e-05" shapeId="58" nodeId="645" castsShadows="true" receiveShadows="true" materialIds="41,52">
+                  <Shape name="Cube.180" translation="-1.31616 -1.03084 3.0342" shapeId="59" nodeId="646" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <TransformGroup name="IC" translation="0.019223 0.00295615 0.000316292" rotation="2.25328 90 0" nodeId="647"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="Rolltor_RH" translation="-1.22 2.75395 -3.03419" rotation="0 -0 -2.253" nodeId="648">
+                <Shape name="RT_Scale" shapeId="60" nodeId="649" castsShadows="true" receiveShadows="true" materialIds="46">
+                  <Shape name="Cube.173" shapeId="61" nodeId="650" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <Shape name="ExtraDesign" translation="1.32732 -2.70386 3.03419" rotation="0 1.78906e-15 2.253" scale="1.001 1 1" shapeId="62" visibility="false" clipDistance="50" nodeId="651" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                </Shape>
+                <Shape name="RT_Griff" translation="-0.0283464 -1.72556 -1.00136e-05" shapeId="63" nodeId="652" castsShadows="true" receiveShadows="true" materialIds="41,52">
+                  <Shape name="Cube.183" translation="0.0961599 1.72311 1.00136e-05" shapeId="64" nodeId="653" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <TransformGroup name="IC" translation="-0.019 0.00295615 0.000316292" rotation="2.25328 -90 0" nodeId="654"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="Rolltor_H" translation="-3.66764e-17 2.64932 -3.6676" rotation="0 -0 -1.09332e-15" nodeId="655">
+                <Shape name="RT_Scale" shapeId="65" nodeId="656" castsShadows="true" receiveShadows="true" materialIds="46">
+                  <Shape name="Cube.058" shapeId="66" nodeId="657" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                </Shape>
+                <Shape name="RT_Griff" translation="0.000230368 -1.497 -0.045" shapeId="67" nodeId="658" castsShadows="true" receiveShadows="true" materialIds="41,52">
+                  <Shape name="Cube.184" translation="-0.000230368 -1.15217 3.71264" shapeId="68" nodeId="659" castsShadows="true" receiveShadows="true" materialIds="46"/>
+                  <TransformGroup name="IC" translation="-7.3506e-09 0.00206852 -0.0222426" rotation="2.25328 180 0" nodeId="660"/>
+                </Shape>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="Doors" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="661">
+              <TransformGroup name="door_back_left" translation="1.28947 1.73387 1.62848" rotation="0 -0 -1.09332e-15" nodeId="662">
+                <TransformGroup name="visuals" nodeId="663">
+                  <Shape name="Cube.003" translation="-1.28947 -1.73387 -1.62848" shapeId="69" nodeId="664" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                  <Shape name="Cube.007" translation="-1.28947 -1.73387 -1.62848" shapeId="70" nodeId="665" castsShadows="true" receiveShadows="true" materialIds="33"/>
+                  <Shape name="Cube.027" translation="-1.28947 -1.73387 -1.62848" shapeId="71" nodeId="666" castsShadows="true" receiveShadows="true" materialIds="52,58"/>
+                  <Shape name="Cube.028" translation="-1.28947 -1.73387 -1.62848" shapeId="72" nodeId="667" castsShadows="true" receiveShadows="true" materialIds="41"/>
+                  <Shape name="Cube.030" translation="-1.28947 -1.73387 -1.62848" shapeId="73" nodeId="668" castsShadows="true" receiveShadows="true" materialIds="56"/>
+                  <Shape name="Cylinder.007" translation="-1.28947 -1.73387 -1.62848" shapeId="74" nodeId="669" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  <Shape name="front_left_door_plastic_1.002" translation="-1.28947 -1.73387 -1.62848" shapeId="75" nodeId="670" castsShadows="true" receiveShadows="true" materialIds="52,41"/>
+                </TransformGroup>
+                <TransformGroup name="design" nodeId="671">
+                  <TransformGroup name="configs" translation="0 0 -4.02637e-17" rotation="-3.22279e-21 -0 0" nodeId="672">
+                    <Shape name="FWMIB" translation="-1.28947 -1.73387 -1.62848" rotation="3.22279e-21 1.78906e-15 3.22279e-21" shapeId="76" visibility="false" clipDistance="50" nodeId="673" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                  </TransformGroup>
+                  <Shape name="Cube.113" translation="-1.28947 -1.73387 -1.62848" shapeId="77" nodeId="674" castsShadows="true" receiveShadows="true" materialIds="74"/>
+                  <Shape name="Cube.063" translation="-1.289 -1.73387 -1.62848" shapeId="78" nodeId="675" castsShadows="true" receiveShadows="true" materialIds="22"/>
+                  <Shape name="Cube.031" translation="-1.28947 -1.73387 -1.62848" rotation="2.42657e-20 7.95139e-16 0" shapeId="79" clipDistance="50" nodeId="676" castsShadows="true" receiveShadows="true" materialIds="20"/>
+                  <Shape name="Plane.010" translation="-1.28947 -1.73387 -1.62848" rotation="3.41388e-32 1.78906e-15 3.22279e-21" shapeId="80" clipDistance="50" nodeId="677" castsShadows="true" receiveShadows="true" materialIds="75"/>
+                </TransformGroup>
+                <TransformGroup name="icIndoor" translation="-0.0936248 0.0414307 -0.529681" rotation="3.22279e-21 -90 0" nodeId="678"/>
+                <TransformGroup name="icOutdoor" translation="0.0111353 -0.43216 -0.735562" rotation="-3.22279e-21 90 0" nodeId="679"/>
+                <Shape name="colPart" translation="-0.05397 0.0950201 -0.46177" rotation="3.41388e-32 1.78906e-15 3.22279e-21" shapeId="81" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="680" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+              </TransformGroup>
+              <TransformGroup name="door_back_right" translation="-1.28947 1.73387 1.62848" rotation="0 -0 -1.09332e-15" nodeId="681">
+                <TransformGroup name="visuals" nodeId="682">
+                  <Shape name="Cube.032" translation="1.28947 -1.73387 -1.62848" shapeId="82" nodeId="683" castsShadows="true" receiveShadows="true" materialIds="56"/>
+                  <Shape name="Cube.037" translation="1.28947 -1.73387 -1.62848" shapeId="83" nodeId="684" castsShadows="true" receiveShadows="true" materialIds="52,58"/>
+                  <Shape name="Cube.039" translation="1.28947 -1.73387 -1.62848" shapeId="84" nodeId="685" castsShadows="true" receiveShadows="true" materialIds="41"/>
+                  <Shape name="Cube.110" translation="1.28947 -1.73387 -1.62848" shapeId="85" nodeId="686" castsShadows="true" receiveShadows="true" materialIds="33"/>
+                  <Shape name="Cube.111" translation="1.28947 -1.73387 -1.62848" shapeId="86" nodeId="687" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                  <Shape name="Cylinder.006" translation="1.28947 -1.73387 -1.62848" shapeId="87" nodeId="688" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  <Shape name="front_left_door_plastic_1.001" translation="1.28947 -1.73387 -1.62848" shapeId="88" nodeId="689" castsShadows="true" receiveShadows="true" materialIds="52,41"/>
+                </TransformGroup>
+                <TransformGroup name="design" nodeId="690">
+                  <TransformGroup name="configs" translation="0 0 4.02637e-17" rotation="-3.22279e-21 -0 0" nodeId="691">
+                    <Shape name="FWMIB" translation="1.28947 -1.73387 -1.62848" rotation="3.22279e-21 1.78906e-15 3.22279e-21" shapeId="89" visibility="false" clipDistance="50" nodeId="692" castsShadows="true" receiveShadows="true" materialIds="9"/>
+                  </TransformGroup>
+                  <Shape name="Cube.064" translation="1.28947 -1.73387 -1.62848" rotation="-2.44267e-12 -0 -1.00179e-05" shapeId="90" nodeId="693" castsShadows="true" receiveShadows="true" materialIds="22"/>
+                  <Shape name="Cube.024" translation="1.28947 -1.73387 -1.62848" rotation="-2.44267e-12 -0 -1.00179e-05" shapeId="91" clipDistance="50" nodeId="694" castsShadows="true" receiveShadows="true" materialIds="20"/>
+                  <Shape name="Cube.033" translation="1.28947 -1.73387 -1.62848" shapeId="92" nodeId="695" castsShadows="true" receiveShadows="true" materialIds="74"/>
+                  <Shape name="Plane.011" translation="1.28947 -1.73387 -1.62848" rotation="3.41388e-32 1.78906e-15 3.22279e-21" shapeId="93" clipDistance="50" nodeId="696" castsShadows="true" receiveShadows="true" materialIds="75"/>
+                </TransformGroup>
+                <TransformGroup name="icIndoor" translation="0.094 0.0414307 -0.529681" rotation="3.22279e-21 90 0" nodeId="697"/>
+                <TransformGroup name="icOutdoor" translation="-0.011 -0.43216 -0.735562" rotation="-3.22279e-21 -90 0" nodeId="698"/>
+                <Shape name="colPart" translation="0.05397 0.0950201 -0.46177" rotation="3.41388e-32 1.78906e-15 3.22279e-21" shapeId="94" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="699" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="Lima" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="700">
+              <Shape name="Lima1" translation="-0.865 1.22 -3.82" rotation="0 -0 -1.09332e-15" shapeId="95" nodeId="701" castsShadows="true" receiveShadows="true" materialIds="41">
+                <Shape name="Lima2" shapeId="96" nodeId="702" castsShadows="true" receiveShadows="true" materialIds="41">
+                  <Shape name="LimaKopf" translation="0.865 -1.22 3.82" rotation="3.41388e-32 1.78906e-15 3.22279e-21" shapeId="97" nodeId="703" castsShadows="true" receiveShadows="true" materialIds="39,74">
+                    <TransformGroup name="LimaNeigung" translation="-0.861276 2.84094 -3.81854" rotation="3.41389e-32 -1.78906e-15 -3.22279e-21" nodeId="704">
+                      <Shape name="vis" translation="0.861099 -2.84088 3.81871" shapeId="98" nodeId="705" castsShadows="true" receiveShadows="true" materialIds="41,43,39"/>
+                      <Shape name="statics" translation="0.861099 -2.84088 3.81871" shapeId="99" nodeId="706" castsShadows="true" receiveShadows="true" materialIds="65"/>
+                      <Light name="limaReallight" translation="0.106545 0.1359 0" rotation="-10 -90 0" nodeId="707" type="spot" color="1 1 0.627" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="20" coneAngle="100" dropOff="5"/>
+                    </TransformGroup>
+                  </Shape>
+                </Shape>
+              </Shape>
+            </TransformGroup>
+            <TransformGroup name="Winch" translation="0.250004 0.0760875 1.13287" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="708">
+              <Shape name="visuals" translation="-0.250004 -0.0760903 -1.13276" rotation="0 -0 -1.09332e-15" shapeId="100" nodeId="709" castsShadows="true" receiveShadows="true" materialIds="49,41"/>
+              <TransformGroup name="winch01Rope" translation="0.165961 0.908796 2.88529" rotation="0 -0 -4.71567e-28" nodeId="710"/>
+              <TransformGroup name="winch01AttachRope" translation="0.165961 0.908796 3.0553" rotation="0 -0 -4.71567e-28" nodeId="711"/>
+              <Shape name="winchDetached" translation="-0.250004 -0.0760903 -1.13276" rotation="2.42657e-20 7.95139e-16 -1.09332e-15" shapeId="101" nodeId="712" castsShadows="true" receiveShadows="true" materialIds="12">
+                <Shape name="Line001.008" translation="-2.36469e-11 -5.13478e-16 7.49091e-16" shapeId="102" nodeId="713" castsShadows="true" receiveShadows="true" materialIds="12"/>
+                <Shape name="Cube.051" translation="-2.36469e-11 -5.13478e-16 7.49091e-16" shapeId="103" nodeId="714" castsShadows="true" receiveShadows="true" materialIds="19"/>
+              </Shape>
+              <Shape name="winch01Roll" translation="0.189504 0.890395 2.95348" rotation="0 -0 -1.09332e-15" shapeId="104" nodeId="715" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="winchTrigger01" translation="0.171558 1.02717 3.22043" rotation="0 -0 -4.71567e-28" shapeId="105" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="716" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+            </TransformGroup>
+          </TransformGroup>
+          <TransformGroup name="design" translation="0 0 -4.47921e-17" rotation="0 -0 1.29862e-15" nodeId="717">
+            <TransformGroup name="dirt" translation="0 0 -4.47921e-17" rotation="0 -0 1.29862e-15" nodeId="718">
+              <Shape name="Cube.050" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="106" nodeId="719" castsShadows="true" receiveShadows="true" materialIds="23"/>
+              <Shape name="Cube.143" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="107" nodeId="720" castsShadows="true" receiveShadows="true" materialIds="23"/>
+            </TransformGroup>
+            <TransformGroup name="configs" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="721">
+              <Shape name="FW" translation="1.38778e-17 3.03577e-18 -2.61003e-18" rotation="0 -0 -1.09332e-15" shapeId="108" clipDistance="50" nodeId="722" castsShadows="true" receiveShadows="true" materialIds="75"/>
+              <Shape name="FWMIB" translation="1.38778e-17 3.03577e-18 -2.61003e-18" rotation="0 -0 -1.09332e-15" shapeId="109" clipDistance="50" nodeId="723" castsShadows="true" receiveShadows="true" materialIds="75"/>
+              <Shape name="ExtraDesign" translation="1.38778e-17 3.03577e-18 -2.61003e-18" rotation="0 -0 -1.09332e-15" shapeId="110" visibility="false" clipDistance="50" nodeId="724" castsShadows="true" receiveShadows="true" materialIds="9"/>
+            </TransformGroup>
+            <Shape name="Cube.065" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="111" nodeId="725" castsShadows="true" receiveShadows="true" materialIds="22"/>
+            <Shape name="Cube.053" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="112" nodeId="726" castsShadows="true" receiveShadows="true" materialIds="74"/>
+            <Shape name="Cube.066" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="113" nodeId="727" castsShadows="true" receiveShadows="true" materialIds="73"/>
+            <Shape name="Cube.067" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="114" nodeId="728" castsShadows="true" receiveShadows="true" materialIds="73"/>
+            <Shape name="Cube.029" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="115" nodeId="729" castsShadows="true" receiveShadows="true" materialIds="74"/>
+            <Shape name="Cube.070" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="116" nodeId="730" castsShadows="true" receiveShadows="true" materialIds="73"/>
+            <Shape name="Cube.055" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="117" nodeId="731" castsShadows="true" receiveShadows="true" materialIds="74"/>
+            <Shape name="Cube.002" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="118" clipDistance="50" nodeId="732" castsShadows="true" receiveShadows="true" materialIds="61"/>
+            <Shape name="Plane" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="90 -1.66753e-09 -0.000477589" shapeId="119" clipDistance="50" nodeId="733" castsShadows="true" receiveShadows="true" materialIds="62,61"/>
+            <Shape name="Cube.017" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" scale="1.001 1.001 1.001" shapeId="120" clipDistance="50" nodeId="734" castsShadows="true" receiveShadows="true" materialIds="61,62"/>
+          </TransformGroup>
+          <TransformGroup name="visuals" translation="0 0 -4.47921e-17" rotation="0 -0 1.29862e-15" nodeId="735">
+            <TransformGroup name="dirt" translation="1.00411e-05 0 3.02318e-16" rotation="3.7566e-05 1.98066e-09 0.000477589" nodeId="736">
+              <Shape name="Cube.001" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="121" nodeId="737" castsShadows="true" receiveShadows="true" materialIds="11,13,16"/>
+              <Shape name="1.001" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="122" nodeId="738" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="Cube.019" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="123" nodeId="739" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="Cube.020" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="124" nodeId="740" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="Cube.021" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="125" nodeId="741" castsShadows="true" receiveShadows="true" materialIds="13,11"/>
+              <Shape name="Cube.062" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="126" nodeId="742" castsShadows="true" receiveShadows="true" materialIds="16"/>
+              <Shape name="Cube.072" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="127" nodeId="743" castsShadows="true" receiveShadows="true" materialIds="16"/>
+              <Shape name="Cube.095" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="128" nodeId="744" castsShadows="true" receiveShadows="true" materialIds="21"/>
+              <Shape name="Cube.137" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="129" nodeId="745" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="Cylinder.002" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="130" nodeId="746" castsShadows="true" receiveShadows="true" materialIds="16"/>
+              <Shape name="abgang" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="131" nodeId="747" castsShadows="true" receiveShadows="true" materialIds="14,11,17"/>
+              <Shape name="antos.001" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="132" nodeId="748" castsShadows="true" receiveShadows="true" materialIds="11,12"/>
+              <Shape name="chassis_aluminum" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="133" nodeId="749" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_drive_shaft" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="134" nodeId="750" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_drive_shaft.001" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="135" nodeId="751" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_engine" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="136" nodeId="752" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_fornt_axle" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="137" nodeId="753" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_hoses" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="138" nodeId="754" castsShadows="true" receiveShadows="true" materialIds="12"/>
+              <Shape name="chassis_metal" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="139" nodeId="755" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_part_1" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="140" nodeId="756" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_part_2" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="141" nodeId="757" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_part_3" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="142" nodeId="758" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_rear_axle" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="143" nodeId="759" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_rear_axle.001" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="144" nodeId="760" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="chassis_reflection" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="145" nodeId="761" castsShadows="true" receiveShadows="true" materialIds="12"/>
+              <Shape name="chassis_rubber" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="146" nodeId="762" castsShadows="true" receiveShadows="true" materialIds="21"/>
+              <Shape name="chassis_transmission" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="147" nodeId="763" castsShadows="true" receiveShadows="true" materialIds="12"/>
+              <Shape name="exterior_unwrap_grille.001" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="148" nodeId="764" castsShadows="true" receiveShadows="true" materialIds="18"/>
+              <Shape name="exterior_unwrap_rubber" translation="-1.0041e-05 0.024 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="149" nodeId="765" castsShadows="true" receiveShadows="true" materialIds="21"/>
+              <Shape name="headlight_left_plastic_1" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="150" nodeId="766" castsShadows="true" receiveShadows="true" materialIds="18"/>
+              <Shape name="headlight_right_plastic_2" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="151" nodeId="767" castsShadows="true" receiveShadows="true" materialIds="18"/>
+              <Shape name="radkasten" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="152" nodeId="768" castsShadows="true" receiveShadows="true" materialIds="16"/>
+              <Shape name="steering_wheel_detail_1" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="153" nodeId="769" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="steering_wheel_detail_2" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="154" nodeId="770" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="symmetry_aluminum.001" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="155" nodeId="771" castsShadows="true" receiveShadows="true" materialIds="12"/>
+              <Shape name="symmetry_rubber" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="156" nodeId="772" castsShadows="true" receiveShadows="true" materialIds="12"/>
+              <Shape name="symmetry_shadow" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="157" nodeId="773" castsShadows="true" receiveShadows="true" materialIds="18"/>
+              <Shape name="symmetry_plastic_1" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="158" nodeId="774" castsShadows="true" receiveShadows="true" materialIds="18"/>
+              <Shape name="symmetry_black_metal" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="159" nodeId="775" castsShadows="true" receiveShadows="true" materialIds="11"/>
+              <Shape name="symmetry_plastic_2" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="160" nodeId="776" castsShadows="true" receiveShadows="true" materialIds="15"/>
+              <Shape name="left_steering_knuckle_aluminum" translation="-1.0041e-05 1.52007e-10 0.000110269" rotation="7.12594e-14 -4.27445e-09 -0.000955178" shapeId="161" nodeId="777" castsShadows="true" receiveShadows="true" materialIds="11"/>
+            </TransformGroup>
+            <ReferenceNode name="yellowRound_01" translation="1.298 0.783731 1.96711" rotation="3.75696e-05 1.98019e-09 -90" referenceId="49" nodeId="782"/>
+            <ReferenceNode name="yellowRound_01" translation="-1.298 0.783731 1.96711" rotation="3.75624e-05 1.98019e-09 90" referenceId="49" nodeId="783"/>
+            <Shape name="Cube.117" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="162" nodeId="784" castsShadows="true" receiveShadows="true" materialIds="56,52,42"/>
+            <Shape name="aaa.001" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="163" nodeId="785" castsShadows="true" receiveShadows="true" materialIds="41,63"/>
+            <Shape name="lid.002" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="164" nodeId="786" castsShadows="true" receiveShadows="true" materialIds="41,52,58"/>
+            <Shape name="Cube.040" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="165" nodeId="787" castsShadows="true" receiveShadows="true" materialIds="41,58"/>
+            <Shape name="Cylinder.061" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="166" nodeId="788" castsShadows="true" receiveShadows="true" materialIds="41"/>
+            <Shape name="aaa.003" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="167" nodeId="789" castsShadows="true" receiveShadows="true" materialIds="52"/>
+            <Shape name="Cube.047" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="168" nodeId="790" castsShadows="true" receiveShadows="true" materialIds="63"/>
+            <Shape name="iveco_bodyshell.001" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="169" nodeId="791" castsShadows="true" receiveShadows="true" materialIds="50,41"/>
+            <Shape name="Cube.079" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="170" nodeId="792" castsShadows="true" receiveShadows="true" materialIds="42"/>
+            <Shape name="Cube.080" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="171" nodeId="793" castsShadows="true" receiveShadows="true" materialIds="42"/>
+            <Shape name="Cube.206" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="172" nodeId="794" castsShadows="true" receiveShadows="true" materialIds="42"/>
+            <Shape name="BezierCurve.004" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="173" nodeId="795" castsShadows="true" receiveShadows="true" materialIds="39,41"/>
+            <Shape name="Cube.006" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="174" nodeId="796" castsShadows="true" receiveShadows="true" materialIds="63,39"/>
+            <Shape name="Cube.108" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="175" nodeId="797" castsShadows="true" receiveShadows="true" materialIds="56"/>
+            <Shape name="symmetry_glass" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="176" nodeId="798" castsShadows="true" receiveShadows="true" materialIds="30"/>
+            <Shape name="symmetry_reflection.002" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="177" nodeId="799" castsShadows="true" receiveShadows="true" materialIds="43"/>
+            <Shape name="symmetry_reflection.004" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="178" nodeId="800" castsShadows="true" receiveShadows="true" materialIds="43"/>
+            <Shape name="headlight_left_glass_1" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="179" nodeId="801" castsShadows="true" receiveShadows="true" materialIds="30"/>
+            <Shape name="headlight_left_glass_2" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="180" nodeId="802" castsShadows="true" receiveShadows="true" materialIds="31"/>
+            <Shape name="headlight_left_reflection_2" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="181" nodeId="803" castsShadows="true" receiveShadows="true" materialIds="43"/>
+            <Shape name="exterior_unwrap_orange_glass" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="182" nodeId="804" castsShadows="true" receiveShadows="true" materialIds="31"/>
+            <Shape name="symmetry_reflection.005" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="183" nodeId="805" castsShadows="true" receiveShadows="true" materialIds="43"/>
+            <Shape name="Cylinder.024" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="184" nodeId="806" castsShadows="true" receiveShadows="true" materialIds="32"/>
+            <Shape name="aaa.004" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="185" nodeId="807" castsShadows="true" receiveShadows="true" materialIds="52"/>
+            <Shape name="Cube.010" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="186" nodeId="808" castsShadows="true" receiveShadows="true" materialIds="49,43"/>
+            <Shape name="Cylinder.008" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="187" nodeId="809" castsShadows="true" receiveShadows="true" materialIds="52,43,45,44"/>
+            <Shape name="Cube.014" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="188" nodeId="810" castsShadows="true" receiveShadows="true" materialIds="42"/>
+            <Shape name="Cube.026" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="189" nodeId="811" castsShadows="true" receiveShadows="true" materialIds="43,52"/>
+            <Shape name="camera_03" translation="2.48195e-05 2.97746 -3.68888" rotation="-90.0001 -1.86683e-05 180" shapeId="190" clipDistance="40" nodeId="812" castsShadows="true" receiveShadows="true" materialIds="6">
+              <Shape name="rotArm" translation="0 0.040456 0.001558" rotation="-40 2.05504e-11 0" shapeId="191" clipDistance="40" nodeId="813" castsShadows="true" receiveShadows="true" materialIds="5,6,7">
+                <Shape name="glass" translation="0 -0.040456 -0.001558" shapeId="192" clipDistance="40" nodeId="814" castsShadows="true" receiveShadows="true" materialIds="76"/>
+              </Shape>
+            </Shape>
+            <Shape name="Cube.023" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="193" nodeId="815" castsShadows="true" receiveShadows="true" materialIds="49,43"/>
+            <Shape name="Cube" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="194" nodeId="816" castsShadows="true" receiveShadows="true" materialIds="42"/>
+            <Shape name="Cube.036" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="195" nodeId="817" castsShadows="true" receiveShadows="true" materialIds="25,50,41,39,49,52,63"/>
+            <Shape name="Cube.043" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="196" nodeId="818" castsShadows="true" receiveShadows="true" materialIds="33"/>
+            <Shape name="Cube.164" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="90 -1.66753e-09 -0.000477589" shapeId="197" nodeId="819" castsShadows="true" receiveShadows="true" materialIds="53,43"/>
+            <Shape name="Cube.188" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="198" nodeId="820" castsShadows="true" receiveShadows="true" materialIds="41"/>
+            <Shape name="Cylinder.022" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="199" nodeId="821" castsShadows="true" receiveShadows="true" materialIds="41,58,39"/>
+            <Shape name="_HLF_main_LOD3.002" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="200" nodeId="822" castsShadows="true" receiveShadows="true" materialIds="52,63,39"/>
+            <Shape name="iveco_bodyshell.003" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="201" nodeId="823" castsShadows="true" receiveShadows="true" materialIds="50,41,63"/>
+            <Shape name="Cube.160" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="202" nodeId="824" castsShadows="true" receiveShadows="true" materialIds="41,63"/>
+            <Shape name="Rectangle.004" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="203" nodeId="825" castsShadows="true" receiveShadows="true" materialIds="39"/>
+            <Shape name="Cube.025" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" shapeId="204" nodeId="826" castsShadows="true" receiveShadows="true" materialIds="49"/>
+          </TransformGroup>
+          <TransformGroup name="Cab" translation="1.013e-05 1.21581 3.0511" rotation="0 -1.66753e-09 -0.000477589" nodeId="827">
+            <TransformGroup name="visuals" rotation="0 -1.98066e-09 -0.000477589" nodeId="828">
+              <TransformGroup name="dirt" translation="1.00411e-05 0 0" rotation="3.7566e-05 1.98066e-09 0.000477589" nodeId="829">
+                <Shape name="symmetry_plastic_1.001" translation="-1.00367e-05 -1.21581 -3.05099" rotation="-4.05495e-32 1.78906e-15 1.29862e-15" shapeId="205" nodeId="830" castsShadows="true" receiveShadows="true" materialIds="18"/>
+                <Shape name="symmetry_black_metal.001" translation="-1.00367e-05 -1.21581 -3.05099" rotation="-4.05495e-32 1.78906e-15 1.29862e-15" shapeId="206" nodeId="831" castsShadows="true" receiveShadows="true" materialIds="11"/>
+                <Shape name="foot_step" translation="-1.00367e-05 -1.21581 -3.05099" rotation="2.42657e-20 2.5842e-15 1.29862e-15" shapeId="207" nodeId="832" castsShadows="true" receiveShadows="true" materialIds="12"/>
+                <Shape name="symmetry_plastic_2.001" translation="-1.00367e-05 -1.21581 -3.05099" rotation="-4.05495e-32 1.78906e-15 1.29862e-15" shapeId="208" nodeId="833" castsShadows="true" receiveShadows="true" materialIds="16"/>
+              </TransformGroup>
+              <Shape name="interior_symmetry_floor" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="209" nodeId="834" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="interior_symmetry_plastic_1" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="210" nodeId="835" castsShadows="true" receiveShadows="true" materialIds="55"/>
+              <Shape name="interior_symmetry_rubber" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="211" nodeId="836" castsShadows="true" receiveShadows="true" materialIds="63"/>
+              <Shape name="interior_symmetry_plastic_2" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="212" nodeId="837" castsShadows="true" receiveShadows="true" materialIds="55"/>
+              <Shape name="Cylinder.015" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="213" nodeId="838" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.013" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="214" nodeId="839" castsShadows="true" receiveShadows="true" materialIds="74"/>
+              <Shape name="hornas" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="215" nodeId="840" castsShadows="true" receiveShadows="true" materialIds="43"/>
+              <Shape name="interior_symmetry_plastic_3" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="216" nodeId="841" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="interior_symmetry_shadow.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="217" nodeId="842" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="interior_symmetry_black_metal" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="218" nodeId="843" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="other_interior_objects_floor" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="219" nodeId="844" castsShadows="true" receiveShadows="true" materialIds="39"/>
+              <Shape name="seat_1_black_metal.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="220" nodeId="845" castsShadows="true" receiveShadows="true" materialIds="39"/>
+              <Shape name="unwrap_grille" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="221" nodeId="846" castsShadows="true" receiveShadows="true" materialIds="34"/>
+              <Shape name="exterior_unwrap_window" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="222" nodeId="847" castsShadows="true" receiveShadows="true" materialIds="33"/>
+              <Shape name="interior_symmetry_reflection" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="223" nodeId="848" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="other_interior_objects_plastic_3" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="224" nodeId="849" castsShadows="true" receiveShadows="true" materialIds="55"/>
+              <Shape name="interior_symmetry_plastic_4" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="225" nodeId="850" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="unwrap_buttons.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="226" nodeId="851" castsShadows="true" receiveShadows="true" materialIds="52,34"/>
+              <Shape name="other_interior_objects_plastic_1" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="227" nodeId="852" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="other_interior_objects_plastic_2.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="228" nodeId="853" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="other_interior_objects_black_metal" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="229" nodeId="854" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="unwrap_display.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="230" nodeId="855" castsShadows="true" receiveShadows="true" materialIds="39"/>
+              <Shape name="other_interior_objects_glass" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="231" nodeId="856" castsShadows="true" receiveShadows="true" materialIds="30"/>
+              <Shape name="other_interior_objects_shadow" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="232" nodeId="857" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="interior_symmetry_belt" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="233" nodeId="858" castsShadows="true" receiveShadows="true" materialIds="24"/>
+              <Shape name="other_exterior_objects_plastic_2" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="234" nodeId="859" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="seat_2_plastic" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="235" nodeId="860" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="seat_2_reflection" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="236" nodeId="861" castsShadows="true" receiveShadows="true" materialIds="41,24,39,58"/>
+              <Shape name="other_exterior_objects_reflection" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="237" nodeId="862" castsShadows="true" receiveShadows="true" materialIds="43"/>
+              <Shape name="other_interior_objects_black_metal.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="238" nodeId="863" castsShadows="true" receiveShadows="true" materialIds="39"/>
+              <Shape name="exterior_unwrap_glass" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="239" nodeId="864" castsShadows="true" receiveShadows="true" materialIds="30"/>
+              <Shape name="other_interior_objects_rubber" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="240" nodeId="865" castsShadows="true" receiveShadows="true" materialIds="63"/>
+              <Shape name="symmetry_reflection.003" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="241" nodeId="866" castsShadows="true" receiveShadows="true" materialIds="43"/>
+              <Shape name="unwrap_buttons.002" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="242" nodeId="867" castsShadows="true" receiveShadows="true" materialIds="34"/>
+              <Shape name="other_interior_objects_reflection" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="243" nodeId="868" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="unwrap_glass" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="244" nodeId="869" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="unwrap_display" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="245" nodeId="870" castsShadows="true" receiveShadows="true" materialIds="34"/>
+              <Shape name="interior_symmetry_plastic_4.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="246" nodeId="871" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="unwrap_buttons.003" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="247" nodeId="872" castsShadows="true" receiveShadows="true" materialIds="52,34"/>
+              <Shape name="interior_symmetry_plastic_1.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="248" nodeId="873" castsShadows="true" receiveShadows="true" materialIds="55"/>
+              <Shape name="interior_symmetry_plastic_2.002" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="249" nodeId="874" castsShadows="true" receiveShadows="true" materialIds="55,52"/>
+            </TransformGroup>
+            <TransformGroup name="animations" translation="1.02766e-05 -1.23756 -2.20399" rotation="-7.5132e-05 2.29379e-09 0.000477589" nodeId="875">
+              <Shape name="pedalGas" translation="0.347 1.49987 2.83406" rotation="0.000112698 -1.66753e-09 -0.000477589" shapeId="250" nodeId="876" castsShadows="true" receiveShadows="true" materialIds="52">
+                <TransformGroup name="playerRightFootTargetGas" translation="0.0404539 -0.243494 -0.284739" rotation="-36.9339 -10.5174 9.45382" nodeId="877"/>
+              </Shape>
+              <Shape name="pedalBrake" translation="0.471 1.49987 2.83407" rotation="0.000112698 -1.66753e-09 -0.000477589" shapeId="251" nodeId="878" castsShadows="true" receiveShadows="true" materialIds="52">
+                <TransformGroup name="playerRightFootTargetBrake" translation="-0.0409856 -0.219976 -0.281687" rotation="-27.9458 10.8128 -2.81479" nodeId="879"/>
+              </Shape>
+              <TransformGroup name="seatDriver" translation="0.629984 1.67017 1.99971" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="880">
+                <Shape name="seatSuspension" translation="0 -0.264257 0" rotation="-90 -0 -3.27994e-15" shapeId="252" nodeId="881" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                <TransformGroup name="seatAnim" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="882">
+                  <TransformGroup name="visuals" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="883">
+                    <Shape name="seat_1_white_plastic" translation="-0.629953 -1.64845 -2.8467" rotation="-0.000225396 6.15323e-09 0.000955178" shapeId="253" nodeId="884" castsShadows="true" receiveShadows="true" materialIds="41,52,24,58"/>
+                  </TransformGroup>
+                  <TransformGroup name="seatSuspensionREF" translation="1.01328e-06 -0.117947 3.27452e-07" rotation="-90 2.60692e-09 0.000477589" nodeId="885"/>
+                  <TransformGroup name="driver" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="886">
+                    <TransformGroup name="player_skin" translation="-4.5513e-05 0.0632704 -0.0297697" rotation="0 1.06389e-08 0" nodeId="887"/>
+                  </TransformGroup>
+                  <TransformGroup name="cameras" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="888">
+                    <Camera name="indoorCamera" translation="-8.06745e-07 0.841547 -0.11442" rotation="-10 180 0" nodeId="889" fov="60" nearClip="0.1" farClip="10000" orthographicHeight="1"/>
+                  </TransformGroup>
+                </TransformGroup>
+              </TransformGroup>
+              <Shape name="Antenne_Gerade" translation="-0.510638 2.97068 2.02126" rotation="0.000112698 -1.66753e-09 -0.000477589" shapeId="254" nodeId="890" castsShadows="true" receiveShadows="true" materialIds="63">
+                <Shape name="Antenne_Gerade_1" translation="-2.19941e-05 0.0181301 -0.000819921" rotation="0 -0 -3.27994e-15" shapeId="255" nodeId="891" castsShadows="true" receiveShadows="true" materialIds="41">
+                  <Shape name="Antenne_Gerade_2" translation="0 0.10659 0.000829935" shapeId="256" nodeId="892" castsShadows="true" receiveShadows="true" materialIds="41">
+                    <Shape name="Antenne_Gerade_3" translation="0 0.1204 0" shapeId="257" nodeId="893" castsShadows="true" receiveShadows="true" materialIds="41">
+                      <Shape name="Antenne_Gerade_4" translation="0 0.123 0" shapeId="258" nodeId="894" castsShadows="true" receiveShadows="true" materialIds="41">
+                        <Shape name="Antenne_Gerade_5" translation="0 0.10717 0" shapeId="259" nodeId="895" castsShadows="true" receiveShadows="true" materialIds="41">
+                          <Shape name="Antenne_Gerade_6" translation="0 0.14208 0" shapeId="260" nodeId="896" castsShadows="true" receiveShadows="true" materialIds="41"/>
+                        </Shape>
+                      </Shape>
+                    </Shape>
+                  </Shape>
+                </Shape>
+              </Shape>
+              <TransformGroup name="turnlightLever" translation="0.756884 1.92863 2.5094" rotation="-3.61864 -5.68914 -57.4645" nodeId="897">
+                <Shape name="turnlightLeverRot" shapeId="261" nodeId="898" castsShadows="true" receiveShadows="true" materialIds="34">
+                  <Shape name="other_interior_objects_plastic_2.003" shapeId="262" nodeId="899" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="doors" nodeId="900">
+                <TransformGroup name="door_front_left" translation="1.12542 1.49224 2.86384" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="901">
+                  <TransformGroup name="visuals" nodeId="902">
+                    <Shape name="Cube.018" translation="-1.12542 -1.47051 -3.71084" shapeId="263" clipDistance="50" nodeId="903" castsShadows="true" receiveShadows="true" materialIds="61"/>
+                    <Shape name="front_left_door_plastic_1.003" translation="-1.12542 -1.47051 -3.71084" shapeId="264" nodeId="904" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                    <Shape name="front_left_door_reflection_2.001" translation="-1.12542 -1.47051 -3.71084" shapeId="265" nodeId="905" castsShadows="true" receiveShadows="true" materialIds="41"/>
+                    <Shape name="front_left_door_rubber.001" translation="-1.12542 -1.47051 -3.71084" shapeId="266" nodeId="906" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                    <Shape name="front_left_door_shadow.001" translation="-1.12542 -1.47051 -3.71084" shapeId="267" nodeId="907" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                    <Shape name="front_left_door_window_1.001" translation="-1.12542 -1.47051 -3.71084" shapeId="268" nodeId="908" castsShadows="true" receiveShadows="true" materialIds="33"/>
+                    <Shape name="front_right_door_plastic_3.001" translation="-1.12542 -1.47051 -3.71084" shapeId="269" nodeId="909" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                    <Shape name="front_right_door_reflection_1.002" translation="-1.12542 -1.47051 -3.71084" shapeId="270" nodeId="910" castsShadows="true" receiveShadows="true" materialIds="43"/>
+                    <Shape name="front_right_door_reflection_1.003" translation="-1.12542 -1.47051 -3.71084" shapeId="271" nodeId="911" castsShadows="true" receiveShadows="true" materialIds="41"/>
+                    <Shape name="front_right_door_speaker.001" translation="-1.12542 -1.47051 -3.71084" shapeId="272" nodeId="912" castsShadows="true" receiveShadows="true" materialIds="34"/>
+                    <Shape name="front_left_door_buttons.001" translation="-1.12542 -1.47051 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="273" nodeId="913" castsShadows="true" receiveShadows="true" materialIds="34"/>
+                    <Shape name="front_right_door_plastic_2.003" translation="-1.12542 -1.47051 -3.71084" rotation="2.7311e-31 4.77083e-15 -3.27995e-15" shapeId="274" nodeId="914" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  </TransformGroup>
+                  <TransformGroup name="design" nodeId="915">
+                    <TransformGroup name="configs" translation="0 0 -9.37099e-17" rotation="2.7311e-31 4.77083e-15 -3.27995e-15" nodeId="916">
+                      <Shape name="FW" translation="-1.12542 -1.47051 -3.71084" rotation="-5.46221e-31 -0 0" shapeId="275" clipDistance="50" nodeId="917" castsShadows="true" receiveShadows="true" materialIds="75"/>
+                      <Shape name="FWMIB" translation="-1.12542 -1.47051 -3.71084" rotation="-5.46221e-31 -0 0" shapeId="276" clipDistance="50" nodeId="918" castsShadows="true" receiveShadows="true" materialIds="75"/>
+                    </TransformGroup>
+                    <Shape name="front_right_door_body_2.001" translation="-1.12542 -1.47051 -3.71084" shapeId="277" nodeId="919" castsShadows="true" receiveShadows="true" materialIds="74"/>
+                    <Shape name="front_left_door_body_1.004" translation="-1.12542 -1.47051 -3.71084" shapeId="278" nodeId="920" castsShadows="true" receiveShadows="true" materialIds="73"/>
+                  </TransformGroup>
+                  <TransformGroup name="icIndoor" translation="-0.0953359 0.393506 -0.587875" rotation="-2.62419 -86.0716 -75.7475" nodeId="921"/>
+                  <TransformGroup name="icOutdoor" translation="0.0300259 -0.0330609 -1.08244" rotation="-3.22279e-21 90 0" nodeId="922"/>
+                  <Shape name="colPart" translation="-0.0343078 0.447374 -0.638557" rotation="2.7311e-31 4.77083e-15 -3.27995e-15" shapeId="279" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="923" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+                  <TransformGroup name="mirrorLeft1" translation="0.427902 0.709534 -0.265787" rotation="-90 4.77083e-15 -1.7877e-06" nodeId="924">
+                    <Shape name="front_right_door_reflection_1.004" translation="-0.00619212 0.0126957 0.0012358" rotation="5 0 26" shapeId="280" clipDistance="20" nodeId="925" castsShadows="true" receiveShadows="true" materialIds="51"/>
+                  </TransformGroup>
+                  <TransformGroup name="mirrorLeft2" translation="0.414752 1.05712 -0.286757" rotation="-90 4.77083e-15 -2.03981e-07" nodeId="926">
+                    <Shape name="front_right_door_reflection_1.005" translation="-0.00699354 0.014282 -0.0027066" rotation="7.328e-12 -3.05333e-12 26.3526" shapeId="281" clipDistance="20" nodeId="927" castsShadows="true" receiveShadows="true" materialIds="51"/>
+                  </TransformGroup>
+                </TransformGroup>
+                <TransformGroup name="door_front_right" translation="-1.125 1.49224 2.86384" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="928">
+                  <TransformGroup name="visuals" nodeId="929">
+                    <Shape name="front_left_door_plastic_1" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="282" nodeId="930" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                    <Shape name="front_left_door_reflection_2" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="283" nodeId="931" castsShadows="true" receiveShadows="true" materialIds="41"/>
+                    <Shape name="front_left_door_rubber" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="284" nodeId="932" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                    <Shape name="front_left_door_shadow" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="285" nodeId="933" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                    <Shape name="front_left_door_window_2" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="286" nodeId="934" castsShadows="true" receiveShadows="true" materialIds="33"/>
+                    <Shape name="front_right_door_plastic_1.001" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="287" nodeId="935" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                    <Shape name="front_right_door_plastic_3" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="288" nodeId="936" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                    <Shape name="front_right_door_reflection_1" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="289" nodeId="937" castsShadows="true" receiveShadows="true" materialIds="41,43"/>
+                    <Shape name="front_right_door_reflection_1.001" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="290" nodeId="938" castsShadows="true" receiveShadows="true" materialIds="43"/>
+                    <Shape name="front_right_door_speaker" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="291" nodeId="939" castsShadows="true" receiveShadows="true" materialIds="34"/>
+                    <Shape name="front_right_door_buttons.001" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="292" nodeId="940" castsShadows="true" receiveShadows="true" materialIds="34"/>
+                    <Shape name="front_right_door_plastic_2.002" translation="1.125 -1.47049 -3.71084" rotation="2.7311e-31 4.77083e-15 -3.27995e-15" shapeId="293" nodeId="941" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  </TransformGroup>
+                  <TransformGroup name="design" nodeId="942">
+                    <TransformGroup name="configs" translation="0 0 9.36752e-17" rotation="-5.46221e-31 -0 0" nodeId="943">
+                      <Shape name="FW" translation="1.125 -1.47049 -3.71084" rotation="8.19331e-31 4.77083e-15 -3.27995e-15" shapeId="294" clipDistance="50" nodeId="944" castsShadows="true" receiveShadows="true" materialIds="75"/>
+                      <Shape name="FWMIB" translation="1.125 -1.47049 -3.71084" rotation="8.19331e-31 4.77083e-15 -3.27995e-15" shapeId="295" clipDistance="50" nodeId="945" castsShadows="true" receiveShadows="true" materialIds="75"/>
+                    </TransformGroup>
+                    <Shape name="Cube.045" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="296" clipDistance="50" nodeId="946" castsShadows="true" receiveShadows="true" materialIds="61"/>
+                    <Shape name="front_left_door_body_1.005" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="297" nodeId="947" castsShadows="true" receiveShadows="true" materialIds="73"/>
+                    <Shape name="front_right_door_body_2" translation="1.125 -1.47049 -3.71084" rotation="0 -0 -3.27994e-15" shapeId="298" nodeId="948" castsShadows="true" receiveShadows="true" materialIds="74"/>
+                  </TransformGroup>
+                  <TransformGroup name="icIndoor" translation="0.095238 0.393932 -0.587851" rotation="-26.8756 -86.072 -75.748" nodeId="949"/>
+                  <TransformGroup name="icOutdoor" translation="-0.03 -0.0330609 -1.08244" rotation="-3.22279e-21 -90 0" nodeId="950"/>
+                  <Shape name="colPart" translation="0.0338922 0.447393 -0.638557" rotation="2.7311e-31 4.77083e-15 -3.27995e-15" shapeId="299" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="951" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+                  <TransformGroup name="mirrorRight1" translation="-0.428308 0.709553 -0.265787" rotation="-90 4.77083e-15 4.3114e-06" nodeId="952">
+                    <Shape name="front_right_door_reflection_1.006" translation="0.00542024 0.00732503 7.28584e-17" rotation="0 0 -36.5" shapeId="300" clipDistance="20" nodeId="953" castsShadows="true" receiveShadows="true" materialIds="51"/>
+                  </TransformGroup>
+                  <TransformGroup name="mirrorRight2" translation="-0.415168 1.05714 -0.286757" rotation="-90 4.77083e-15 -3.27995e-15" nodeId="954">
+                    <Shape name="front_right_door_reflection_1.007" translation="0.00533205 0.00707586 1.02782e-16" rotation="0 0 -37" shapeId="301" clipDistance="20" nodeId="955" castsShadows="true" receiveShadows="true" materialIds="51"/>
+                  </TransformGroup>
+                  <TransformGroup name="mirrorRight3" translation="-0.0519699 1.2286 -0.933474" rotation="-180 4.77083e-15 -3.27995e-15" nodeId="956">
+                    <Shape name="front_right_door_reflection_1.008" translation="0.00399752 0.00511659 6.50521e-17" rotation="0 0 -38" shapeId="302" clipDistance="20" nodeId="957" castsShadows="true" receiveShadows="true" materialIds="51"/>
+                  </TransformGroup>
+                </TransformGroup>
+              </TransformGroup>
+              <TransformGroup name="wipers" translation="-1.21939e-05 -0.261892 -5.15128e-07" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="958">
+                <Shape name="wiperLeft" translation="0.832941 2.09449 3.04099" rotation="2.7311e-31 0 0" shapeId="303" nodeId="959" castsShadows="true" receiveShadows="true" materialIds="52">
+                  <Shape name="other_exterior_objects_rubber.001" translation="-0.832941 -1.81085 -3.88799" shapeId="304" nodeId="960" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                </Shape>
+                <Shape name="wiperRight" translation="-0.0517783 2.09449 3.07541" rotation="2.7311e-31 0 0" shapeId="305" nodeId="961" castsShadows="true" receiveShadows="true" materialIds="52">
+                  <Shape name="other_exterior_objects_rubber" translation="0.051778 -1.81085 -3.92241" shapeId="306" nodeId="962" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                </Shape>
+              </TransformGroup>
+              <TransformGroup name="Needle_Speed" translation="0.777978 1.89398 2.72847" rotation="28.3791 -1.66753e-09 -0.000477589" nodeId="963">
+                <TransformGroup name="Needle_Speed_Rot" rotation="-5.12264e-06 8.53774e-06 0" nodeId="964">
+                  <Shape name="other_interior_objects_plastic_2.002" translation="-0.777944 -3.34667 -2.2559" rotation="-28.379 1.6545e-09 0.000477589" shapeId="307" nodeId="965" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  <Shape name="other_interior_objects_red_plastic" translation="-0.777944 -3.34667 -2.2559" rotation="-28.379 1.6545e-09 0.000477589" shapeId="308" nodeId="966" castsShadows="true" receiveShadows="true" materialIds="59"/>
+                </TransformGroup>
+              </TransformGroup>
+              <TransformGroup name="Needle_RPM" translation="0.494073 1.89398 2.72846" rotation="28.3791 -1.66753e-09 -0.000477589" nodeId="967">
+                <TransformGroup name="Needle_RPM_Rot" translation="0 0 -5.96046e-08" rotation="3.41509e-06 -0 0" nodeId="968">
+                  <Shape name="other_interior_objects_plastic_2.006" translation="-0.494067 -3.34666 -2.25589" rotation="-28.379 -1.55896e-15 -2.88577e-15" shapeId="309" nodeId="969" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  <Shape name="other_interior_objects_red_plastic.003" translation="-0.494067 -3.34666 -2.25589" rotation="-28.379 -1.55896e-15 -2.88577e-15" shapeId="310" nodeId="970" castsShadows="true" receiveShadows="true" materialIds="59"/>
+                </TransformGroup>
+              </TransformGroup>
+              <TransformGroup name="Needle_Temp" translation="0.601541 1.85356 2.70481" rotation="27.5304 7.17489 -13.4755" nodeId="971">
+                <TransformGroup name="Needle_Temp_Rot" translation="0 -1.19209e-07 1.19209e-07" rotation="3.41509e-06 -0 0" nodeId="972">
+                  <Shape name="other_interior_objects_plastic_2.005" translation="-0.601536 -3.29986 -2.2543" rotation="-28.379 -1.55896e-15 -2.88577e-15" shapeId="311" nodeId="973" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  <Shape name="other_interior_objects_red_plastic.002" translation="-0.601536 -3.29986 -2.2543" rotation="-28.379 -1.55896e-15 -2.88577e-15" shapeId="312" nodeId="974" castsShadows="true" receiveShadows="true" materialIds="59"/>
+                </TransformGroup>
+              </TransformGroup>
+              <TransformGroup name="Needle_Fuel" translation="0.67051 1.85356 2.70481" rotation="-19.6959 20.8534 -135.16" nodeId="975">
+                <TransformGroup name="Needle_Fuel_Rot" rotation="-2.13443e-06 1.02453e-05 0" nodeId="976">
+                  <Shape name="other_interior_objects_plastic_2.004" translation="-0.670478 -3.29987 -2.2543" rotation="-28.379 1.64147e-09 0.000477589" shapeId="313" nodeId="977" castsShadows="true" receiveShadows="true" materialIds="52"/>
+                  <Shape name="other_interior_objects_red_plastic.001" translation="-0.670478 -3.29987 -2.2543" rotation="-28.379 1.64147e-09 0.000477589" shapeId="314" nodeId="978" castsShadows="true" receiveShadows="true" materialIds="59"/>
+                </TransformGroup>
+              </TransformGroup>
+              <Shape name="WarningHazard" translation="-1.00908e-05 0.021751 -0.847" rotation="90.0001 -1.66753e-09 -0.000477589" shapeId="315" nodeId="979" castsShadows="true" receiveShadows="true" materialIds="37"/>
+              <TransformGroup name="symbols" translation="-1.21939e-05 -0.229482 0.62652" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="980">
+                <Shape name="tachoDisplay" translation="8.85484e-09 0.25123 -1.47352" rotation="2.7311e-31 4.77083e-15 -3.27995e-15" shapeId="316" nodeId="981" castsShadows="true" receiveShadows="true" materialIds="35"/>
+                <Shape name="turnLeftDecal" translation="0.778 2.20745 2.13583" rotation="-116.295 -1.86695e-05 -180" scale="0.398325 0.398325 0.398325" shapeId="317" nodeId="982" castsShadows="true" receiveShadows="true" materialIds="8"/>
+                <Shape name="turnRightDecal" translation="0.494 2.20745 2.13583" rotation="-63.7047 4.44967e-05 3.06385e-05" scale="0.398 0.398325 0.398325" shapeId="317" nodeId="983" castsShadows="true" receiveShadows="true" materialIds="8"/>
+                <Shape name="standlichtDecal" translation="0.699 2.2412 2.15574" rotation="-116.295 -1.867e-05 -180" scale="0.318 0.31844 0.31844" shapeId="318" clipDistance="10" nodeId="984" castsShadows="true" receiveShadows="true" decalLayer="1" materialIds="8"/>
+                <Shape name="lowbeamDecal" translation="0.68113 2.2412 2.15574" rotation="-116.295 -1.867e-05 -180" scale="0.31844 0.31844 0.31844" shapeId="319" clipDistance="10" nodeId="985" castsShadows="true" receiveShadows="true" decalLayer="1" materialIds="8"/>
+                <Shape name="highbeamDecal" translation="0.662949 2.2412 2.15574" rotation="-116.295 -1.867e-05 -180" scale="0.318 0.31844 0.31844" shapeId="320" clipDistance="10" nodeId="986" castsShadows="true" receiveShadows="true" decalLayer="1" materialIds="8"/>
+                <TransformGroup name="startingDecals" translation="8.85484e-09 0 0" rotation="2.7311e-31 4.77083e-15 -3.27995e-15" nodeId="987">
+                  <Shape name="motorDecal" translation="0.511 2.21622 2.14483" rotation="-116.295 -1.867e-05 180" scale="0.4 0.4 0.4" shapeId="321" clipDistance="10" nodeId="988" castsShadows="true" receiveShadows="true" decalLayer="1" materialIds="8"/>
+                  <Shape name="parkDecal" translation="0.544 2.18001 2.12693" rotation="-116.295 -1.867e-05 180" scale="0.4 0.4 0.4" shapeId="322" clipDistance="10" nodeId="989" castsShadows="true" receiveShadows="true" decalLayer="1" materialIds="8"/>
+                  <Shape name="handbrakeDecal" translation="0.591974 2.14083 2.10758" rotation="-116.295 -1.867e-05 180" scale="0.4 0.4 0.4" shapeId="323" clipDistance="10" nodeId="990" castsShadows="true" receiveShadows="true" decalLayer="1" materialIds="8"/>
+                </TransformGroup>
+                <TransformGroup name="gearLetter" translation="0.614 2.19764 2.12997" rotation="151.111 -1.51632e-05 -180" nodeId="991"/>
+                <TransformGroup name="time" translation="0.65205 2.20118 2.13193" rotation="151.111 -1.516e-05 -180" nodeId="992"/>
+                <TransformGroup name="outsideTemperature" translation="0.645757 2.19281 2.12731" rotation="151.111 -1.516e-05 -180" nodeId="993"/>
+              </TransformGroup>
+              <TransformGroup name="bedienteil" translation="-1.00908e-05 0 0" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="994">
+                <Shape name="bluelight" translation="0.181291 2.13116 2.76189" rotation="0 -0 -3.27994e-15" shapeId="324" nodeId="995" castsShadows="true" receiveShadows="true" materialIds="52,35">
+                  <Shape name="unwrap_buttons.010" translation="-0.181291 -2.10941 -3.60889" shapeId="325" nodeId="996" castsShadows="true" receiveShadows="true" materialIds="52,35"/>
+                  <Shape name="unwrap_buttons.009" translation="-0.181291 -2.10941 -3.60889" shapeId="326" nodeId="997" castsShadows="true" receiveShadows="true" materialIds="52,35"/>
+                </Shape>
+                <Shape name="hornOff" translation="0.148296 2.13116 2.76189" rotation="0 -0 -3.27994e-15" shapeId="327" nodeId="998" castsShadows="true" receiveShadows="true" materialIds="52,36"/>
+                <Shape name="hornOn" translation="0.148296 2.13116 2.76189" rotation="0 -0 -3.27994e-15" shapeId="327" visibility="false" nodeId="999" castsShadows="true" receiveShadows="true" materialIds="52,35"/>
+                <Shape name="hwsOff" translation="0.0493097 2.13116 2.76189" rotation="0 -0 -3.27994e-15" shapeId="328" nodeId="1000" castsShadows="true" receiveShadows="true" materialIds="52,36"/>
+                <Shape name="hwsOn" translation="0.0493097 2.13116 2.76189" rotation="0 -0 -3.27994e-15" shapeId="328" visibility="false" nodeId="1001" castsShadows="true" receiveShadows="true" materialIds="52,35"/>
+              </TransformGroup>
+              <TransformGroup name="rearCamera" translation="-1.00908e-05 0 0" rotation="0.000112698 -1.66753e-09 -0.000477589" nodeId="1002">
+                <TransformGroup name="rearCamera_display_vis" translation="-2.83122e-07 2.38419e-07 -6.96629e-07" rotation="0 -0 -5.21102e-11" nodeId="1003">
+                  <Shape name="rearCamera_display" translation="0.351782 2.1532 2.73153" rotation="-90 -18.8853 -1.55778e-06" shapeId="329" clipDistance="20" nodeId="1004" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="72"/>
+                </TransformGroup>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="driver" translation="1.02766e-05 -1.23756 -2.20399" rotation="-7.5132e-05 2.29379e-09 0.000477589" nodeId="1005">
+              <TransformGroup name="player_leftFoot" translation="0.83227 1.19908 2.49837" rotation="-20 -0 1.29862e-15" nodeId="1006"/>
+              <TransformGroup name="player_rightFoot" translation="0.493917 1.22758 2.5253" rotation="-10 -0 1.29862e-15" nodeId="1007"/>
+            </TransformGroup>
+            <TransformGroup name="passengerSeats" translation="1.03158e-05 -1.49913 -2.20399" rotation="-3.7566e-05 -3.57812e-15 3.60194e-21" nodeId="1008">
+              <TransformGroup name="passengerSeat01" translation="-0.63 1.99502 1.96994" rotation="0 1.78906e-15 0" nodeId="1009">
+                <Camera name="passengerSeat01Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1010" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+                <TransformGroup name="passengerSeat01ExitPoint" translation="-2.05912 0.0852288 0.487028" nodeId="1011"/>
+                <TransformGroup name="passengerSeat01PlayerSkin" rotation="-2 -0 0" nodeId="1012"/>
+                <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.482005 0.458818" rotation="0 3.00569 0" nodeId="1013"/>
+                <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.482005 0.458417" rotation="0 3.00569 0" nodeId="1014"/>
+                <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.174836 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1015"/>
+                <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.174836 0.27675" rotation="176.187 76.663 214.025" nodeId="1016"/>
+              </TransformGroup>
+              <TransformGroup name="passengerSeat02" translation="-0.208049 1.99502 1.96994" rotation="0 1.78906e-15 -4.73867e-23" nodeId="1017">
+                <Camera name="passengerSeat02Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1018" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+                <TransformGroup name="passengerSeat01ExitPoint" translation="-2.2124 0.0852288 0.487028" nodeId="1019"/>
+                <TransformGroup name="passengerSeat01PlayerSkin" rotation="-2 -0 0" nodeId="1020"/>
+                <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.482005 0.458818" rotation="0 3.00569 0" nodeId="1021"/>
+                <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.482005 0.458417" rotation="0 3.00569 0" nodeId="1022"/>
+                <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.174836 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1023"/>
+                <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.174836 0.27675" rotation="176.187 76.663 214.025" nodeId="1024"/>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="steeringWheel" translation="0.639 0.727854 0.287503" rotation="-152.791 -3.95572e-06 -180" nodeId="1025">
+              <TransformGroup name="steeringWheel_Rot" translation="0.000181019 -1.19209e-07 1.19209e-07" nodeId="1026">
+                <TransformGroup name="playerHandLeft" translation="-0.200599 0.135002 0.0845221" rotation="164.104 -1.291 -90" nodeId="1027"/>
+                <TransformGroup name="playerHandRight" translation="0.211408 0.1213 -0.0362812" rotation="-169.528 -1.291 90" nodeId="1028"/>
+                <TransformGroup name="visuals" translation="0 -1.19209e-07 0.0155696" rotation="-92.8621 0.815517 179.675" nodeId="1029">
+                  <Shape name="steering_wheel_plastic" translation="-0.694577 -3.83785 0.00686646" rotation="-59.9293 -0.283873 -0.830727" shapeId="330" nodeId="1030" castsShadows="true" receiveShadows="true" materialIds="55"/>
+                </TransformGroup>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="cameras" translation="1.02766e-05 -1.49913 -2.20399" rotation="-7.5132e-05 2.29379e-09 0.000477589" nodeId="1031">
+              <Shape name="shadowFocusBox" translation="0.139016 2.60528 2.2325" rotation="-180 -89.5236 180" shapeId="331" clipDistance="150" nodeId="1032" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+            </TransformGroup>
+            <TransformGroup name="SoSi" translation="1.02766e-05 -0.0423706 0.300109" rotation="-3.7566e-05 1.66753e-09 -2.08441e-09" nodeId="1033">
+              <TransformGroup name="Xenon" translation="-1.02809e-05 0 0" rotation="7.5132e-05 -1.66753e-09 2.08441e-09" nodeId="1034">
+                <TransformGroup name="Frontblitzer" translation="1.02809e-05 0 0" rotation="-7.5132e-05 1.66753e-09 -2.08441e-09" nodeId="1035">
+                  <TransformGroup name="variation_Hella_BST_Blue" translation="0.5 0.142349 0.613285" rotation="7.51339e-05 0 -5.41822e-07" nodeId="1036"/>
+                  <TransformGroup name="variation_Hella_BST_Blue" translation="-0.5 0.142349 0.613285" rotation="7.52351e-05 -3 -3.93542e-06" nodeId="1037"/>
+                </TransformGroup>
+                <TransformGroup name="Left" translation="0.825526 1.784 0.00526215" rotation="-7.5132e-05 1.66753e-09 -2.08441e-09" nodeId="1038"/>
+                <TransformGroup name="Right" translation="-0.826 1.784 0.00526214" rotation="-7.5132e-05 1.66753e-09 -2.08441e-09" nodeId="1039"/>
+                <TransformGroup name="visuals" translation="-1.06411e-10 -1.42435 -1.87758" rotation="0 -0 -1.89576e-21" nodeId="1040">
+                  <Shape name="Nova_Xenon.002" translation="8.82665e-09 0.250908 -1.47352" rotation="-8.27605e-33 3.97569e-16 -2.18663e-15" shapeId="332" nodeId="1041" castsShadows="true" receiveShadows="true" materialIds="63"/>
+                </TransformGroup>
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="design" rotation="0 -1.98066e-09 -0.000477589" nodeId="1042">
+              <Shape name="exterior_unwrap_body.002" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="333" nodeId="1043" castsShadows="true" receiveShadows="true" materialIds="73"/>
+              <Shape name="symmetry_body.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="334" nodeId="1044" castsShadows="true" receiveShadows="true" materialIds="74"/>
+              <Shape name="interior_symmetry_body" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="335" nodeId="1045" castsShadows="true" receiveShadows="true" materialIds="74"/>
+              <Shape name="Cube.052" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="336" clipDistance="50" nodeId="1046" castsShadows="true" receiveShadows="true" materialIds="61"/>
+              <Shape name="exterior_unwrap_body.001" translation="1.01387e-05 -1.21581 -3.05099" rotation="3.7566e-05 1.98066e-09 0.000477589" shapeId="337" clipDistance="50" nodeId="1047" castsShadows="true" receiveShadows="true" materialIds="75"/>
+            </TransformGroup>
+            <TransformGroup name="lights" translation="1.02766e-05 0 0" rotation="-7.5132e-05 2.29379e-09 0.000477589" nodeId="1048">
+              <Light name="light_dashboard" translation="0.777973 0.663161 0.515935" rotation="20.0001 -1.66753e-09 -0.000477589" nodeId="1049" type="point" color="1 1 0.727" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.5" softShadowsLightDistance="15" softShadowsDepthBiasFactor="1" softShadowsMaxPenumbraSize="0.5" range="0.08">
+                <Light name="light_dashboard" translation="-0.282173 -1.19209e-07 5.96046e-08" rotation="0 -0 1.89576e-22" nodeId="1050" type="point" color="1 1 0.727" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.5" softShadowsLightDistance="15" softShadowsDepthBiasFactor="1" softShadowsMaxPenumbraSize="0.5" range="0.08"/>
+              </Light>
+            </TransformGroup>
+            <TransformGroup name="mirrors" translation="1.03157e-05 -0.261573 -1.715e-07" rotation="0 1.78906e-15 -1.09332e-15" nodeId="1051">
+              <TransformGroup name="mirrorFront" translation="-0.964718 1.58158 0.785272" rotation="-180 2.65406e-21 4.39579e-21" nodeId="1052">
+                <Shape name="other_exterior_objects_reflection.001" translation="-1.91852e-26 0.00407203 0" rotation="5 0 -35" shapeId="338" clipDistance="20" nodeId="1053" castsShadows="true" receiveShadows="true" materialIds="51"/>
+              </TransformGroup>
+            </TransformGroup>
+          </TransformGroup>
+          <TransformGroup name="ausbau" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="1054">
+            <TransformGroup name="visuals" translation="1.23691e-10 -3.98735e-12 0.000110269" rotation="3.7566e-05 -1.66753e-09 -0.000477589" nodeId="1055">
+              <Shape name="Cube.190" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="339" nodeId="1056" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.207" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="340" nodeId="1057" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.189" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="341" nodeId="1058" castsShadows="true" receiveShadows="true" materialIds="56"/>
+              <Shape name="Cube.218" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="342" nodeId="1059" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.193" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="343" nodeId="1060" castsShadows="true" receiveShadows="true" materialIds="53"/>
+              <Shape name="Cube.191" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="90 1.98066e-09 0.000477589" shapeId="344" nodeId="1061" castsShadows="true" receiveShadows="true" materialIds="60"/>
+              <Shape name="Cube.222" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="345" nodeId="1062" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.219" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="346" nodeId="1063" castsShadows="true" receiveShadows="true" materialIds="41,63"/>
+              <Shape name="Cube.220" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="347" nodeId="1064" castsShadows="true" receiveShadows="true" materialIds="41,63"/>
+              <Shape name="Cube.227" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="348" nodeId="1065" castsShadows="true" receiveShadows="true" materialIds="39,41"/>
+              <Shape name="Cube.223" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="349" nodeId="1066" castsShadows="true" receiveShadows="true" materialIds="50"/>
+              <Shape name="Flache.021" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="350" nodeId="1067" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Plane.006" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="351" nodeId="1068" castsShadows="true" receiveShadows="true" materialIds="63"/>
+              <Shape name="_HLF_main_LOD3.005" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="352" nodeId="1069" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="Cube.232" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="353" nodeId="1070" castsShadows="true" receiveShadows="true" materialIds="42"/>
+              <Shape name="Cube.231" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="90 1.98066e-09 0.000477589" shapeId="354" nodeId="1071" castsShadows="true" receiveShadows="true" materialIds="63,41"/>
+              <Shape name="Cube.224" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="355" nodeId="1072" castsShadows="true" receiveShadows="true" materialIds="58,52,54"/>
+              <Shape name="Cube.212" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="356" nodeId="1073" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.233" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="357" nodeId="1074" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Plane.004" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="358" nodeId="1075" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="Cube.202" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="359" nodeId="1076" castsShadows="true" receiveShadows="true" materialIds="50"/>
+              <Shape name="Cube.211" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="360" nodeId="1077" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="_HLF_main_LOD3.004" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="361" nodeId="1078" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="Cube.209" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="362" nodeId="1079" castsShadows="true" receiveShadows="true" materialIds="41,63"/>
+              <Shape name="hose.006" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="363" nodeId="1080" castsShadows="true" receiveShadows="true" materialIds="27,52"/>
+              <Shape name="hose.007" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="364" nodeId="1081" castsShadows="true" receiveShadows="true" materialIds="28,52"/>
+              <Shape name="Cube.196" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="365" nodeId="1082" castsShadows="true" receiveShadows="true" materialIds="41,27"/>
+              <Shape name="Plane.007" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="366" nodeId="1083" castsShadows="true" receiveShadows="true" materialIds="26,39"/>
+              <Shape name="Textur.002" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="367" nodeId="1084" castsShadows="true" receiveShadows="true" materialIds="63,41"/>
+              <Shape name="Cylinder.026" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="368" nodeId="1085" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="BezierCurve.005" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="369" nodeId="1086" castsShadows="true" receiveShadows="true" materialIds="63"/>
+              <Shape name="aweawegf.004" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="370" nodeId="1087" castsShadows="true" receiveShadows="true" materialIds="39,48,41"/>
+              <Shape name="5523.002" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="371" nodeId="1088" castsShadows="true" receiveShadows="true" materialIds="41,48,63,52"/>
+              <Shape name="aweawegf.002" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="372" nodeId="1089" castsShadows="true" receiveShadows="true" materialIds="39,48,41"/>
+              <Shape name="Cube.214" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="373" nodeId="1090" castsShadows="true" receiveShadows="true" materialIds="60"/>
+              <Shape name="Plane.009" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="374" nodeId="1091" castsShadows="true" receiveShadows="true" materialIds="26,39"/>
+              <Shape name="Cube.195" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="375" nodeId="1092" castsShadows="true" receiveShadows="true" materialIds="26,24"/>
+              <Shape name="Cube.203" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="376" nodeId="1093" castsShadows="true" receiveShadows="true" materialIds="56,52"/>
+              <Shape name="Cube.230" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="377" nodeId="1094" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.235" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="378" nodeId="1095" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="_HLF_main_LOD3.006" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="379" nodeId="1096" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="Cube.234" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="380" nodeId="1097" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.204" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="381" nodeId="1098" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.200" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="382" nodeId="1099" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.228" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="383" nodeId="1100" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Plane.008" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="384" nodeId="1101" castsShadows="true" receiveShadows="true" materialIds="26,39"/>
+              <Shape name="hose.008" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="385" nodeId="1102" castsShadows="true" receiveShadows="true" materialIds="27,52"/>
+              <Shape name="Cube.213" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="386" nodeId="1103" castsShadows="true" receiveShadows="true" materialIds="41,63"/>
+              <Shape name="Rohre.001" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="387" nodeId="1104" castsShadows="true" receiveShadows="true" materialIds="41,52"/>
+              <Shape name="leitung" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="388" nodeId="1105" castsShadows="true" receiveShadows="true" materialIds="41,48"/>
+              <Shape name="leitungen" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="389" nodeId="1106" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="flansch" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="390" nodeId="1107" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="abgang.001" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="391" nodeId="1108" castsShadows="true" receiveShadows="true" materialIds="40,48"/>
+              <Shape name="pumpe" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="392" nodeId="1109" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.236" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="393" nodeId="1110" castsShadows="true" receiveShadows="true" materialIds="53,59,39"/>
+              <Shape name="Cube.240" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="394" nodeId="1111" castsShadows="true" receiveShadows="true" materialIds="59,55"/>
+              <Shape name="Plane.005" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="395" nodeId="1112" castsShadows="true" receiveShadows="true" materialIds="26,39"/>
+              <Shape name="hose.009" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="396" nodeId="1113" castsShadows="true" receiveShadows="true" materialIds="27"/>
+              <Shape name="hose_basket.001" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="397" nodeId="1114" castsShadows="true" receiveShadows="true" materialIds="41,39"/>
+              <Shape name="Cube.209" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="398" nodeId="1115" castsShadows="true" receiveShadows="true" materialIds="41,63"/>
+              <Shape name="aweawegf.003" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="399" nodeId="1116" castsShadows="true" receiveShadows="true" materialIds="39,48,41"/>
+              <Shape name="Cube.192" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="400" nodeId="1117" castsShadows="true" receiveShadows="true" materialIds="39,63,41"/>
+              <Shape name="Leuchten.001" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="90 1.98066e-09 0.000477589" shapeId="401" nodeId="1118" castsShadows="true" receiveShadows="true" materialIds="58,52,57"/>
+              <Shape name="distributor.001" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="402" nodeId="1119" castsShadows="true" receiveShadows="true" materialIds="48,41,39"/>
+              <Shape name="Cube.197" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="403" nodeId="1120" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.198" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="404" nodeId="1121" castsShadows="true" receiveShadows="true" materialIds="58"/>
+              <Shape name="Cube.205" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="405" nodeId="1122" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="_HLF_main_LOD3.003" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="406" nodeId="1123" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="distributor.002" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="407" nodeId="1124" castsShadows="true" receiveShadows="true" materialIds="48,41,39"/>
+              <Shape name="Cube.221" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="408" nodeId="1125" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="PA.002" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="409" nodeId="1126" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="_HLF_main_LOD3.001" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="410" nodeId="1127" castsShadows="true" receiveShadows="true" materialIds="52"/>
+              <Shape name="Cube.199" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="411" nodeId="1128" castsShadows="true" receiveShadows="true" materialIds="52,41,63,50,53,39,49"/>
+              <Shape name="Cube.201" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="412" nodeId="1129" castsShadows="true" receiveShadows="true" materialIds="52,53"/>
+              <Shape name="Plane.003" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="413" nodeId="1130" castsShadows="true" receiveShadows="true" materialIds="26,39"/>
+              <Shape name="aweawegf.003" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="414" nodeId="1131" castsShadows="true" receiveShadows="true" materialIds="39,48,41"/>
+              <Shape name="Cube.237" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="90 1.98066e-09 0.000477589" shapeId="415" nodeId="1132" castsShadows="true" receiveShadows="true" materialIds="41"/>
+              <Shape name="Cube.225" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="416" nodeId="1133" castsShadows="true" receiveShadows="true" materialIds="41,52,47"/>
+              <Shape name="luefter.002" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" shapeId="417" nodeId="1134" castsShadows="true" receiveShadows="true" materialIds="48,39,29"/>
+            </TransformGroup>
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="LicensePlate" nodeId="1135">
+          <TransformGroup name="front" translation="3.09227e-07 0.788336 4.04278" rotation="0 0 -0.00047759" scale="1.1 1.1 1.1" nodeId="1136"/>
+          <TransformGroup name="rear" translation="-0.856614 1.85784 -3.92969" rotation="0 180 0" scale="1.06994 1.20941 1.06994" nodeId="1137"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="exitPoint" translation="2.22698 0.577402 2.65592" rotation="-3.7566e-05 1.98066e-09 0.000477589" nodeId="1138"/>
+      <Shape name="exactFillRootNode" translation="-1.38778e-17 -3.03577e-18 1.6524" rotation="0 -0 1.09332e-15" shapeId="418" kinematic="true" compound="true" collisionFilterGroup="0x40000000" collisionFilterMask="0x20000000" nodeId="1139" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+      <TransformGroup name="exhaustParticle" translation="1.27518 0.205801 -1.14737" rotation="-148.611 7.46255 89.4596" nodeId="1140"/>
+      <TransformGroup name="passengerSeats" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0.000477589" nodeId="1141">
+        <TransformGroup name="passengerSeat03" translation="0.621024 1.62042 1.79838" rotation="-180 -5.0073e-06 180" nodeId="1142">
+          <Camera name="passengerSeat03Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1143" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+          <TransformGroup name="passengerSeat01ExitPoint" translation="-2.05912 0.0852288 0.487028" nodeId="1144"/>
+          <TransformGroup name="passengerSeat01PlayerSkin" nodeId="1145"/>
+          <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.459167 0.304" rotation="0 3.00569 0" nodeId="1146"/>
+          <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.459167 0.303599" rotation="0 3.00569 0" nodeId="1147"/>
+          <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.203508 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1148"/>
+          <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.203508 0.27675" rotation="176.187 76.663 214.025" nodeId="1149"/>
+        </TransformGroup>
+        <TransformGroup name="passengerSeat04" translation="-0.620976 1.62043 1.79838" rotation="-180 -5.00729e-06 180" nodeId="1150">
+          <Camera name="passengerSeat04Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1151" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+          <TransformGroup name="passengerSeat01ExitPoint" translation="-2.48092 0.0852288 0.487028" nodeId="1152"/>
+          <TransformGroup name="passengerSeat01PlayerSkin" nodeId="1153"/>
+          <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.459167 0.304" rotation="0 3.00569 0" nodeId="1154"/>
+          <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.459167 0.303599" rotation="0 3.00569 0" nodeId="1155"/>
+          <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.203508 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1156"/>
+          <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.203508 0.27675" rotation="176.187 76.663 214.025" nodeId="1157"/>
+        </TransformGroup>
+        <TransformGroup name="passengerSeat05" translation="2.38186e-05 1.62043 1.79838" rotation="-180 -5.00729e-06 180" nodeId="1158">
+          <Camera name="passengerSeat05Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1159" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+          <TransformGroup name="passengerSeat01ExitPoint" translation="1.30757 0.0852288 0.487028" nodeId="1160"/>
+          <TransformGroup name="passengerSeat01PlayerSkin" nodeId="1161"/>
+          <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.459167 0.304" rotation="0 3.00569 0" nodeId="1162"/>
+          <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.459167 0.303599" rotation="0 3.00569 0" nodeId="1163"/>
+          <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.203508 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1164"/>
+          <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.203508 0.27675" rotation="176.187 76.663 214.025" nodeId="1165"/>
+        </TransformGroup>
+        <TransformGroup name="passengerSeat06" translation="0.802024 1.64039 0.646021" rotation="-3.7566e-05 -1.66753e-09 -0.000477589" nodeId="1166">
+          <Camera name="passengerSeat06Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1167" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+          <TransformGroup name="passengerSeat01ExitPoint" translation="1.31932 0.0852288 0.487028" nodeId="1168"/>
+          <TransformGroup name="passengerSeat01PlayerSkin" nodeId="1169"/>
+          <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.534922 0.304" rotation="0 3.00569 0" nodeId="1170"/>
+          <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.534922 0.303599" rotation="0 3.00569 0" nodeId="1171"/>
+          <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.203508 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1172"/>
+          <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.203508 0.27675" rotation="176.187 76.663 214.025" nodeId="1173"/>
+        </TransformGroup>
+        <TransformGroup name="passengerSeat07" translation="0.257024 1.6404 0.646021" rotation="-3.7566e-05 -1.66753e-09 -0.000477589" nodeId="1174">
+          <Camera name="passengerSeat07Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1175" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+          <TransformGroup name="passengerSeat01ExitPoint" translation="2.05729 0.0852288 0.487028" nodeId="1176"/>
+          <TransformGroup name="passengerSeat01PlayerSkin" nodeId="1177"/>
+          <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.534922 0.304" rotation="0 3.00569 0" nodeId="1178"/>
+          <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.534922 0.303599" rotation="0 3.00569 0" nodeId="1179"/>
+          <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.203508 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1180"/>
+          <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.203508 0.27675" rotation="176.187 76.663 214.025" nodeId="1181"/>
+        </TransformGroup>
+        <TransformGroup name="passengerSeat08" translation="-0.256976 1.6404 0.646021" rotation="-3.7566e-05 -1.66753e-09 -0.000477589" nodeId="1182">
+          <Camera name="passengerSeat08Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1183" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+          <TransformGroup name="passengerSeat01ExitPoint" translation="-2.05912 0.0852288 0.487028" nodeId="1184"/>
+          <TransformGroup name="passengerSeat01PlayerSkin" nodeId="1185"/>
+          <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.534922 0.304" rotation="0 3.00569 0" nodeId="1186"/>
+          <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.534922 0.303599" rotation="0 3.00569 0" nodeId="1187"/>
+          <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.203508 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1188"/>
+          <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.203508 0.27675" rotation="176.187 76.663 214.025" nodeId="1189"/>
+        </TransformGroup>
+        <TransformGroup name="passengerSeat09" translation="-0.801976 1.64041 0.646021" rotation="-3.7566e-05 -1.66753e-09 -0.000477589" nodeId="1190">
+          <Camera name="passengerSeat09Camera" translation="0.005 0.705127 -0.124558" rotation="-10 180 0" nodeId="1191" fov="60" nearClip="0.1" farClip="5000" orthographicHeight="1"/>
+          <TransformGroup name="passengerSeat01ExitPoint" translation="-2.05912 0.0852288 0.487028" nodeId="1192"/>
+          <TransformGroup name="passengerSeat01PlayerSkin" nodeId="1193"/>
+          <TransformGroup name="passengerSeat01PlayerLeftFoot" translation="0.119 -0.534922 0.304" rotation="0 3.00569 0" nodeId="1194"/>
+          <TransformGroup name="passengerSeat01PlayerRightFoot" translation="-0.119 -0.534922 0.303599" rotation="0 3.00569 0" nodeId="1195"/>
+          <TransformGroup name="passengerSeat01PlayerLeftHand" translation="0.151 0.203508 0.27675" rotation="176.187 -76.6631 -214.025" nodeId="1196"/>
+          <TransformGroup name="passengerSeat01PlayerRightHand" translation="-0.151 0.203508 0.27675" rotation="176.187 76.663 214.025" nodeId="1197"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="collisions" translation="0 -6.83116e-11 -0.000110269" rotation="-90 1.98066e-09 0.000477589" nodeId="1198">
+        <Shape name="colPart" translation="2.52541e-05 -1.27996 3.02971" rotation="90 0.000477589 -1.93891e-09" shapeId="419" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="1199" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+        <Shape name="colPart" translation="2.42596e-05 -2.78352 2.91041" rotation="90 0.000477589 -1.93891e-09" shapeId="420" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="1200" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+      </TransformGroup>
+      <TransformGroup name="attacherJoint" translation="0 -7.01861e-07 -1.07049" rotation="-3.7566e-05 1.66753e-09 -2.08441e-09" nodeId="1201">
+        <TransformGroup name="trailerAttacherJointBack" translation="-0.0144632 0.874026 -2.63135" rotation="-2.08769e-09 90 0" nodeId="1202"/>
+        <TransformGroup name="attacherJointElectric" translation="0.224594 0.875147 -2.49129" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" nodeId="1203"/>
+        <TransformGroup name="airYellow" translation="0.224 0.79323 -2.47436" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" nodeId="1204"/>
+        <TransformGroup name="airRed" translation="-0.224 0.79323 -2.47436" rotation="3.7566e-05 -1.66753e-09 2.08441e-09" nodeId="1205"/>
+      </TransformGroup>
+      <TransformGroup name="IC" translation="-1.23694e-10 -6.83116e-11 -0.000110269" rotation="-3.7566e-05 1.98066e-09 0" nodeId="1206">
+        <Shape name="interactiveTrigger" translation="1.37693e-10 2.6558e-07 -0.40496" rotation="3.7566e-05 -1.98066e-09 -1.29862e-15" shapeId="421" visibility="false" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="1207" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+      </TransformGroup>
+      <TransformGroup name="SoSi" translation="-1.23691e-10 0 -6.07967e-06" rotation="0 1.66753e-09 -2.08441e-09" nodeId="1208">
+        <TransformGroup name="Heckblaulicht" nodeId="1209">
+          <TransformGroup name="statics" translation="1.23691e-10 4.49986e-21 6.07967e-06" rotation="-6.06645e-20 -1.66753e-09 2.08441e-09" nodeId="1210">
+            <Shape name="rearStatics" translation="0 -4.29125e-28 3.59988e-21" rotation="0 -0 1.76557e-30" shapeId="422" nodeId="1211" castsShadows="true" receiveShadows="true" materialIds="64">
+              <Light name="light" translation="1.26463 2.83829 -3.65728" rotation="-16.8221 -90 0" nodeId="1212" type="spot" color="0 0.1 1" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="10" coneAngle="80" dropOff="5">
+                <Light name="light" translation="1.1059e-07 -0.732078 2.42138" rotation="146.356 -2.2665e-05 -180" nodeId="1213" type="spot" color="0 0.1 1" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="10" coneAngle="80" dropOff="5"/>
+                <Light name="light" translation="-0.165917 -0.0226278 0.0748427" rotation="73.1779 73.1779 90" nodeId="1214" type="spot" color="0 0.1 1" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="10" coneAngle="70" dropOff="5"/>
+                <Light name="light" translation="-0.165916 -0.709215 2.34576" rotation="73.1779 73.1779 90" nodeId="1215" type="spot" color="0 0.1 1" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.0012" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.0005" depthMapResolution="1024" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.01" softShadowsLightDistance="15" softShadowsDepthBiasFactor="5" softShadowsMaxPenumbraSize="0.5" range="10" coneAngle="70" dropOff="5"/>
+              </Light>
+            </Shape>
+          </TransformGroup>
+        </TransformGroup>
+        <Shape name="HWS" translation="1.23691e-10 4.49986e-21 6.07967e-06" rotation="-6.06645e-20 -1.66753e-09 2.08441e-09" shapeId="423" nodeId="1216" castsShadows="true" receiveShadows="true" materialIds="70"/>
+      </TransformGroup>
+      <TransformGroup name="water" translation="-1.38778e-17 -3.03577e-18 1.6524" rotation="0 -0 1.09332e-15" nodeId="1217">
+        <TransformGroup name="discharge" nodeId="1218">
+          <TransformGroup name="dischargeNode" translation="0 0.541075 -6.11984" nodeId="1219"/>
+          <Shape name="dischargeTrigger" shapeId="424" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x40000000" nodeId="1220" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+        </TransformGroup>
+        <Shape name="waterTrigger" shapeId="425" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x40000000" nodeId="1221" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+        <Shape name="exactFillRootNode" shapeId="426" kinematic="true" compound="true" collisionFilterGroup="0x40000000" collisionFilterMask="0x20000000" nodeId="1222" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="38"/>
+      </TransformGroup>
+      <TransformGroup name="highPressureWasher" translation="0.287298 0.788365 -0.577069" nodeId="1223">
+        <Shape name="playerTrigger" translation="-0.287298 -0.288365 -1.96337" shapeId="427" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="1224" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="10"/>
+        <TransformGroup name="soundNode" translation="-0.285201 1.1388 -2.84532" nodeId="1225"/>
+        <TransformGroup name="lanceNode" translation="-0.239558 1.04074 -2.04944" nodeId="1226"/>
+      </TransformGroup>
+    </Shape>
+  </Scene>
+
+</i3D>

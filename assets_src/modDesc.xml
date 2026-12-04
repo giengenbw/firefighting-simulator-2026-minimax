@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="115" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
+	<author>SoSi-Modding</author>
+	<contributors>TschiZack</contributors>
+	
+	<version>1.1.0.1</version>
+	
+	<iconFilename>icon_lizardHLF20.dds</iconFilename>
+	
+	<title>
+        <en>Lizard HLF 20</en>
+    </title>
+
+	<multiplayer supported="true"/>
+	
+    <description>
+<de>
+<![CDATA[Das Lizard HLF 20 ist ein modernes Hilfeleistungslöschfahrzeug für den Einsatz im Spiel. 
+Es vereint Brandbekämpfung und technische Hilfeleistung und verfügt über einen großen Wassertank sowie umfangreiche Ausrüstung für verschiedenste Einsatzlagen.
+Dank seiner Leistung und Geschwindigkeit ist das Fahrzeug bestens geeignet, um schnell am Einsatzort zu sein und vielseitige Aufgaben zu übernehmen. 
+Das HLF 20 richtet sich an Spieler, die Wert auf realistische Feuerwehrfahrzeuge und detailliertes Roleplay legen.
+
+Shopkategorie: Diverses
+Preis: 259.000€
+Leistung: 320 PS
+Höchstgeschwindigkeit: 110 km/h
+Wassertank: 1600L
+
+Funktionen:
+- Animiertes Tacho
+- Animierte Türen
+- Animierte Rolltore und Trittbretter
+- Detailierter Ausbau
+- Rückfahrkamera (Nur mit Mercedes-DLC)
+- Anhängerkupplung
+- Blaulicht
+- Lichtmast via Taste "X"
+- Aufnahmepunkt für Haspeln
+- Funktionsfähiges einzeln herausnehmbares Strahlrohr
+- Seilwinde mit Funktion
+- Volle Emergency Pack Unterstützung:
++ Einsätze starten & bearbeiten
++ Horn & Heckwarner via Emergency Pack
+
+Konfigurationen:
+- Reflektorfarbe (Gold/Silber)
+- Hauptfarbe (Rotton)
+- Felgenfarbe
+- Rolltorfarbe
+- Design Auswahl
+
+Changelog 1.1.0.0:
+- Hinzugefügt: Emergency Pack Support
+- Geändert: Horn & Heckwarner nun via Emergency Pack
+- Geändert: Vehicle Assistance System nur noch für Rückfahrkamerasteuerung
+
+Changelog 1.1.0.1:
+- Kompatibilität mit Emergency Pack v1.3.0 (Wassertank wird jetzt korrekt erkannt)]]>
+</de>
+<en>
+<![CDATA[The Lizard HLF 20 is a modern rescue fire engine designed for in-game use. 
+It combines firefighting and technical rescue capabilities and features a large water tank as well as extensive equipment for a wide range of scenarios.
+Thanks to its power and speed, the vehicle is well suited to reach the scene quickly and handle various tasks. 
+The HLF 20 is ideal for players who value realistic fire service vehicles and detailed roleplay.
+
+Shop category: Miscellaneous
+Price: $259,000
+Power: 320 hp
+Top speed: 110 kph
+Water tank: 1600 l
+
+Features:
+- Animated speedometer
+- Animated doors
+- Animated roller shutters and steps
+- Detailed interior
+- Rear view camera (Mercedes DLC only)
+- Trailer hitch
+- Blue lights
+- Light mast via button “X”
+- Mounting point for hose reels
+- Functional individually removable nozzle
+- Functional winch
+- Full Emergency Pack support:
++ Start and edit missions
++ Horn and tail warning via Emergency Pack
+
+Configurations:
+- Reflector color (gold/silver)
+- Main color (red tone)
+- Rim color
+- Roller shutter color
+- Design selection
+
+Changelog 1.1.0.0:
+- Added: Emergency Pack support
+- Changed: Horn & rear warning now via Emergency Pack
+- Changed: Vehicle Assistance System now only for rearview camera control
+
+Changelog 1.1.0.1:
+- Compatibility with Emergency Pack v1.3.0 (the water tank is now recognized correctly)]]>
+</en>
+<fr>
+<![CDATA[Le Lizard HLF 20 est un véhicule incendie et de secours moderne destiné à une utilisation en jeu. 
+Il combine la lutte contre l’incendie et le secours technique et dispose d’un grand réservoir d’eau ainsi que d’un équipement complet pour différentes situations.
+Grâce à sa puissance et à sa vitesse, le véhicule est parfaitement adapté pour intervenir rapidement et accomplir diverses missions. 
+Le HLF 20 est idéal pour les joueurs recherchant des véhicules de pompiers réalistes et un roleplay détaillé.
+
+Catégorie boutique : Divers
+Prix : 259 000€
+Puissance : 320 CV
+Vitesse maximale : 110 km/h
+Réservoir d’eau : 1600 l
+
+Fonctions :
+- Compteur de vitesse animé
+- Portes animées
+- Rideaux et marchepieds animés
+- Intérieur détaillé
+- Caméra de recul (uniquement avec DLC Mercedes)
+- Attelage de remorque
+- Gyrophare bleu
+- Mât d’éclairage via la touche « X »
+- Point de fixation pour dévidoirs
+- Lance fonctionnelle amovible individuellement
+- Treuil fonctionnel
+- Prise en charge complète de l'Emergency Pack :
++ Lancer et gérer des interventions
++ Avertisseur sonore et avertisseur arrière via l'Emergency Pack
+
+Configurations :
+- Couleur du réflecteur (or/argent)
+- Couleur principale (teinte rouge)
+- Couleur des jantes
+- Couleur des rideaux
+- Choix du design
+
+Changelog 1.1.0.0:
+- Ajout : prise en charge de l'Emergency Pack
+- Modification : le klaxon et l'avertisseur arrière sont désormais gérés via l'Emergency Pack
+- Modification : le système d'assistance au véhicule n'est désormais utilisé que pour le contrôle de la caméra de recul
+
+Changelog 1.1.0.1:
+- Compatibilité avec Emergency Pack v1.3.0 (le réservoir d'eau est désormais correctement détecté)]]>
+</fr>
+<pl>
+<![CDATA[Lizard HLF 20 to nowoczesny samochód ratowniczo-gaśniczy przeznaczony do użytku w grze. 
+Łączy funkcje gaszenia pożarów i ratownictwa technicznego oraz posiada duży zbiornik na wodę i bogate wyposażenie do różnych sytuacji.
+
+Dzięki swojej mocy i prędkości pojazd doskonale nadaje się do szybkiego dotarcia na miejsce zdarzenia i wykonywania wielu zadań. 
+HLF 20 jest idealny dla graczy, którzy cenią realistyczne pojazdy strażackie i rozbudowany roleplay.
+
+Kategoria sklepu: Różne
+Cena: 259.000 €
+Moc: 320 KM
+Prędkość maksymalna: 110 km/h
+Zbiornik na wodę: 1600 l
+
+Funkcje:
+- Animowany prędkościomierz
+- Animowane drzwi
+- Animowane rolety i podesty
+- Szczegółowe wnętrze
+- Kamera cofania (tylko z DLC Mercedes)
+- Hak holowniczy
+- Niebieskie światła ostrzegawcze
+- Maszt oświetleniowy przez przycisk „X”
+- Punkt mocowania dla zwijadeł węży
+- Sprawna, indywidualnie wyjmowana prądownica
+- Funkcjonalna wyciągarka
+- Pełna obsługa pakietu Emergency Pack:
++ Rozpoczynanie i edytowanie akcji ratowniczych
++ Sygnał dźwiękowy i sygnał ostrzegawczy z tyłu za pośrednictwem pakietu Emergency Pack
+
+Konfiguracje:
+- Kolor reflektora (złoty/srebrny)
+- Kolor główny (odcień czerwieni)
+- Kolor felg
+- Kolor rolet
+- Wybór designu
+
+Changelog 1.1.0.0:
+- Dodano: obsługę pakietu awaryjnego
+- Zmieniono: klakson i sygnał ostrzegawczy z tyłu są teraz obsługiwane przez pakiet awaryjny
+- Zmieniono: system wspomagania pojazdu służy teraz wyłącznie do sterowania kamerą cofania
+
+Changelog 1.1.0.1:
+- Zgodność z Emergency Pack v1.3.0 (zbiornik na wodę jest teraz poprawnie rozpoznawany)]]>
+</pl>
+    </description>
+	
+	<l10n filenamePrefix="l10n/l10n"/>
+	
+	<vehicleTypes>
+        <type name="lizardHLF20" parent="carFillable" filename="$dataS/scripts/vehicles/Vehicle.lua">
+			<specialization name="pdlc_emergencyPack.rolePlayVehicle"/>
+            <specialization name="pdlc_emergencyPack.emergencyVehicle"/>
+			<specialization name="pdlc_emergencyPack.waterTankVehicle"/>
+			<specialization name="waterTrailer" />
+			<specialization name="fillTriggerVehicle" />
+			<specialization name="highPressureWasher"/>
+        </type>
+    </vehicleTypes>
+	
+	<jointTypes>
+        <jointType name="hoseReel"/>
+    </jointTypes>
+	
+	<storeItems>
+        <storeItem rootNode="vehicle" xmlFilename="lizardHLF20.xml"/>
+    </storeItems>
+	
+	<materialTemplates>
+		<template name="RIMSILVER" 		title="$l10n_ui_colorSilver" 		colorScale="0.8 0.8 0.8" 		parentTemplate="metalGalvanized"/>
+		<template name="RIMBLACK" 		title="$l10n_ui_colorBlack" 		colorScale="0.05 0.05 0.05" 	parentTemplate="metalGalvanized"/>
+	</materialTemplates>
+</modDesc>
