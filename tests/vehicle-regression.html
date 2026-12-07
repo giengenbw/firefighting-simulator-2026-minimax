@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>消防车回归检查</title>
+  <script type="importmap">
+    { "imports": { "three": "../public/vendor/three/three.module.js", "three/addons/": "../public/vendor/three/addons/" } }
+  </script>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; background: #10151b; color: #e7edf3; padding: 2rem; }
+    li { margin: .55rem 0; } .pass { color: #7ee0a1; } .fail { color: #ff8585; }
+  </style>
+</head>
+<body>
+  <h1>消防车回归检查</h1>
+  <p>正在运行车辆静止/油门、鼠标增量、真实 HLF 20 窗玻璃检查…</p>
+  <ol id="results"></ol>
+  <script type="module" src="./vehicle-regression.js"></script>
+</body>
+</html>

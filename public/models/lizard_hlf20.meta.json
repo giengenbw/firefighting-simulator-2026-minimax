@@ -591,6 +591,7 @@
   "Hella_BST_realLight_blue": 731,
   "Hella_BST": 733
  },
+ "equipmentDoors": [],
  "wheels": [
   {
    "id": "FL",

@@ -14,8 +14,8 @@ import { MissionRunner, MISSIONS } from './systems/missions.js';
 import { HUD } from './ui/hud.js';
 
 const $ = (id) => document.getElementById(id);
-const BUILD = '2026.12.04-b1';
-console.log('[FireCommander] build', BUILD);
+const BUILD = '2026.12.07-b5';
+console.log('[FireCommander] build', BUILD, '| parked stability, responsive throttle, mouse look and cab glass');
 
 /* ══════════════════ renderer ══════════════════ */
 const canvas = $('scene');
@@ -43,6 +43,7 @@ const G = {
   time: 0,
   hydrantConnected: false,
   orbitYaw: 0.7, orbitPitch: 0.42, orbitDist: 18,
+  lookYaw: 0, lookPitch: 0,
   selectedMission: MISSIONS[0],
   mission: null,
   settings: { shadow: 'high', dpr: 1, fx: 'high', vol: 0.7, time: 'dusk' }
@@ -101,21 +102,27 @@ function updateCamera(dt) {
   _fwd.copy(vehicle.forward);
   const speedK = Math.min(1, vehicle.speedKmh / 90);
 
+  // Mouse look is available in every vehicle view. When the pointer is not
+  // locked, use per-event movement deltas so center/edge positioning is irrelevant.
+  G.lookYaw = THREE.MathUtils.clamp(G.lookYaw - input.mouse.dx * 0.0025, -1.35, 1.35);
+  G.lookPitch = THREE.MathUtils.clamp(G.lookPitch - input.mouse.dy * 0.002, -0.75, 0.65);
+  const lookDir = _fwd.clone().applyAxisAngle(vehicle.up, G.lookYaw)
+    .applyAxisAngle(vehicle.right, G.lookPitch).normalize();
+
   if (G.camMode === 1) {
     // cab view
-    const p = new THREE.Vector3(-0.58, 2.12, -2.15).applyQuaternion(vehicle.quaternion).add(vehicle.position);
+    const p = truck.getCabCameraLocal().applyQuaternion(vehicle.quaternion).add(vehicle.position);
     camera.position.lerp(p, 1 - Math.pow(0.00001, dt));
-    _look.copy(vehicle.position).addScaledVector(_fwd, 24).add(new THREE.Vector3(0, 1.6, 0));
+    _look.copy(p).addScaledVector(lookDir, 35);
     camera.lookAt(_look);
     camera.fov = 68;
   } else if (G.camMode === 2) {
     const t = vehicle.position;
-    const cp = Math.cos(G.orbitPitch);
-    _desired.set(
-      t.x + Math.sin(G.orbitYaw) * cp * G.orbitDist,
-      t.y + 2.2 + Math.sin(G.orbitPitch) * G.orbitDist,
-      t.z + Math.cos(G.orbitYaw) * cp * G.orbitDist
-    );
+    const orbitYaw = G.orbitYaw + G.lookYaw;
+    const orbitPitch = THREE.MathUtils.clamp(G.orbitPitch - G.lookPitch, -0.15, 1.2);
+    _desired.set(t.x + Math.sin(orbitYaw) * Math.cos(orbitPitch) * G.orbitDist,
+      t.y + 2.2 + Math.sin(orbitPitch) * G.orbitDist,
+      t.z + Math.cos(orbitYaw) * Math.cos(orbitPitch) * G.orbitDist);
     _desired.y = Math.max(_desired.y, 1.2);
     camera.position.lerp(_desired, 1 - Math.pow(0.0001, dt));
     _look.copy(t).add(new THREE.Vector3(0, 1.4, 0));
@@ -130,7 +137,7 @@ function updateCamera(dt) {
     _desired.y = Math.max(_desired.y, 1.5);
     camPos.lerp(_desired, 1 - Math.pow(0.0008, dt));
     camera.position.copy(camPos);
-    _look.copy(vehicle.position).addScaledVector(_fwd, 12).add(new THREE.Vector3(0, 2.2, 0));
+    _look.copy(vehicle.position).addScaledVector(lookDir, 12).add(new THREE.Vector3(0, 2.2, 0));
     camLook.lerp(_look, 1 - Math.pow(0.0008, dt));
     camera.lookAt(camLook);
     camera.fov = 58 + speedK * 13;
@@ -188,6 +195,10 @@ function updateGame(dt) {
   }
   if (input.hit('C')) {
     G.camMode = (G.camMode + 1) % 3;
+    G.lookYaw = 0;
+    G.lookPitch = 0;
+    camPos.copy(camera.position);
+    camLook.copy(camera.getWorldDirection(_look).multiplyScalar(12).add(camera.position));
     hud.toast(['追尾视角', '驾驶室视角', '环绕视角'][G.camMode]);
   }
   if (input.hit('Space')) { audio.horn(); }
@@ -200,12 +211,6 @@ function updateGame(dt) {
     }
   }
   if (input.hit('Escape')) { togglePause(); }
-
-  // orbit camera with the mouse
-  if (G.camMode === 2) {
-    G.orbitYaw += input.mouse.nx * 0.004;
-    G.orbitPitch = THREE.MathUtils.clamp(G.orbitPitch + input.mouse.ny * 0.003, -0.15, 1.2);
-  }
 
   // ── hydrant proximity ──
   let near = false;
@@ -478,6 +483,7 @@ async function boot() {
 
 // expose state for automated testing / debugging
 window.GAME = { G, vehicle, truck, city, fire, water, missions, camera, scene, renderer, hud, audio, input, sky, BUILD,
+  updateCamera,
   get phase() { return G.phase; },
   start: (m) => startMission(m || G.selectedMission) };
 

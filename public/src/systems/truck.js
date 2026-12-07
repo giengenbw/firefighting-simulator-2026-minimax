@@ -40,6 +40,10 @@ export class Truck {
     this.root.add(this.monitor.pivot);
     this.root.add(this.hose.group);
     this.headlights = [];
+    // Future vehicle packs can map each shutter to one or more GLTF nodes.
+    // Metadata format: { equipmentDoors: [{ id, nodes: [], axis, distance, duration }] }
+    this.equipmentDoors = new Map();
+    this.doorDefinitions = [];
   }
 
   async loadModel(url, metaUrl) {
@@ -71,6 +75,8 @@ export class Truck {
     });
     this._bindWheels();
     this._bindLights();
+    this._configureCabGlass();
+    this._bindEquipmentDoors();
     this._placeMonitor();
     this.ready = true;
     return { ok: true };
@@ -87,6 +93,42 @@ export class Truck {
     if (!this.model) return null;
     this.model.traverse(o => { if (!found && re.test(o.name)) found = o; });
     return found;
+  }
+
+  _configureCabGlass() {
+    const names = this.meta?.cabGlass || [
+      'symmetry_glass', 'glass', 'exterior_unwrap_window',
+      'exterior_unwrap_glass', 'unwrap_glass',
+      'front_left_door_window_1.001', 'front_left_door_window_2'
+    ];
+    const found = [];
+    for (const name of names) {
+      const node = this._findNode(name);
+      if (!node) continue;
+      node.traverse(o => {
+        if (!o.isMesh) return;
+        const wasArray = Array.isArray(o.material);
+        const source = wasArray ? o.material : [o.material];
+        const configured = source.map(material => {
+          const glass = material.clone();
+          glass.transparent = true;
+          glass.opacity = Math.min(glass.opacity ?? 1, 0.24);
+          glass.depthWrite = false;
+          glass.side = THREE.DoubleSide;
+          return glass;
+        });
+        o.material = wasArray ? configured : configured[0];
+        o.renderOrder = 2;
+        found.push(o.name || name);
+      });
+    }
+    console.info(`[Truck] cab glass configured: ${found.length} mesh(es)`, found);
+  }
+
+  getCabCameraLocal(out = new THREE.Vector3()) {
+    // The exported indoorCamera node does not map to the browser vehicle's
+    // transformed model frame; this calibrated point sits behind the windshield.
+    return out.set(-0.58, 3.0, -3.4).sub(this.comOffset);
   }
 
   _bindWheels() {
@@ -217,6 +259,44 @@ export class Truck {
     this.roofY = roofY;
   }
 
+  _bindEquipmentDoors() {
+    this.equipmentDoors.clear();
+    const definitions = this.meta?.equipmentDoors || [];
+    for (const def of definitions) {
+      const nodes = (def.nodes || (def.node ? [def.node] : []))
+        .map(name => this._findNode(name)).filter(Boolean);
+      if (!nodes.length) {
+        console.warn('[Truck] equipment door node missing:', def.id, def.nodes || def.node);
+        continue;
+      }
+      const axis = ['x', 'y', 'z'].includes(def.axis) ? def.axis : 'y';
+      const rec = {
+        id: def.id || nodes[0].name, nodes,
+        closed: nodes.map(node => node.position.clone()),
+        axis, distance: Number(def.distance) || 1.1,
+        duration: Math.max(0.1, Number(def.duration) || 1.2),
+        progress: 0, target: 0
+      };
+      this.equipmentDoors.set(rec.id, rec);
+    }
+    this.doorDefinitions = definitions;
+    console.info(`[Truck] equipment doors registered: ${this.equipmentDoors.size}`);
+  }
+
+  /** Open/close one configured equipment shutter by id. */
+  setEquipmentDoor(id, open) {
+    const door = this.equipmentDoors.get(id);
+    if (!door) return false;
+    door.target = open ? 1 : 0;
+    console.info(`[Truck] equipment door ${id}: ${open ? 'opening' : 'closing'}`);
+    return true;
+  }
+
+  /** Queryable for future UI, mission and vehicle-specific controls. */
+  getEquipmentDoors() {
+    return [...this.equipmentDoors.values()].map(({ id, progress, target }) => ({ id, progress, open: target > 0.5 }));
+  }
+
   _buildMonitor() {
     const pivot = new THREE.Group(); pivot.name = 'MonitorPivot';
     const steel = new THREE.MeshStandardMaterial({ color: 0x2b2f36, roughness: 0.45, metalness: 0.7 });
@@ -345,6 +425,16 @@ export class Truck {
     this.root.position.copy(vehicle.position).sub(off);
     this.root.quaternion.copy(vehicle.quaternion);
 
+    for (const door of this.equipmentDoors.values()) {
+      const step = dt / door.duration;
+      door.progress += THREE.MathUtils.clamp(door.target - door.progress, -step, step);
+      for (let i = 0; i < door.nodes.length; i++) {
+        const node = door.nodes[i];
+        node.position.copy(door.closed[i]);
+        node.position[door.axis] += door.distance * door.progress;
+      }
+    }
+
     for (const w of this.wheels) {
       const phys = vehicle.wheels[w.physIndex];
       const spin = phys ? phys.spinAngle : 0;
@@ -395,6 +485,9 @@ export class Truck {
     }
     const roller = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.7, 0.25), dark);
     roller.position.set(0, 1.5, -3.05); this.model.add(roller);
+    roller.name = 'fallback_rear_shutter';
+    this.meta = { equipmentDoors: [{ id: 'rear_shutter', node: roller.name, axis: 'y', distance: 1.45 }] };
+    this._bindEquipmentDoors();
 
     // wheels
     const tyre = new THREE.MeshStandardMaterial({ color: 0x121212, roughness: 0.95 });

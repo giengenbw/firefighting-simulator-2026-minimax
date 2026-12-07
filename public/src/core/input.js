@@ -6,7 +6,7 @@ export class Input {
     this.dom = dom;
     this.keys = new Set();
     this.pressed = new Set();      // edge-triggered, cleared each frame
-    this.mouse = { x: 0, y: 0, nx: 0, ny: 0, down: false, downEdge: false };
+    this.mouse = { x: 0, y: 0, nx: 0, ny: 0, dx: 0, dy: 0, down: false, downEdge: false };
     this.wheel = 0;
     this.enabled = true;
 
@@ -19,6 +19,8 @@ export class Input {
     this._onKeyUp = (e) => { this.keys.delete(this._norm(e)); };
     this._onMove = (e) => {
       const r = this.dom.getBoundingClientRect();
+      this.mouse.dx += e.movementX || 0;
+      this.mouse.dy += e.movementY || 0;
       this.mouse.x = e.clientX - r.left;
       this.mouse.y = e.clientY - r.top;
       this.mouse.nx = (this.mouse.x / r.width) * 2 - 1;
@@ -58,5 +60,5 @@ export class Input {
     return null;
   }
 
-  endFrame() { this.pressed.clear(); this.mouse.downEdge = false; this.wheel = 0; }
+  endFrame() { this.pressed.clear(); this.mouse.downEdge = false; this.mouse.dx = 0; this.mouse.dy = 0; this.wheel = 0; }
 }

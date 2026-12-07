@@ -205,14 +205,14 @@ export class Vehicle {
     this.wheels = [];
     this.powertrain = new Powertrain(opts.powertrain);
     this.steerMax = opts.steerMax ?? 0.62;
-    this.steerSpeedFalloff = 0.00025;
-    this.maxSteerAtSpeed = 0.17;
+    this.steerSpeedFalloff = 0.00042;
+    this.maxSteerAtSpeed = 0.105;
     this.dragCoefficient = opts.drag ?? 11.0;
     this.downforce = 0;
     this.rollResist = 0.014;
     this.maxSpeedKmh = opts.maxSpeed ?? 112;
     this.longStiffness = opts.longStiffness ?? 42000;   // N per m/s of slip
-    this.latStiffness = 900;
+    this.latStiffness = 420;
     this.brakeForce = 11000;                          // N per wheel at full brake
     this.fuel = 1;
     this.damage = 0;
@@ -222,6 +222,7 @@ export class Vehicle {
     this.lastCollision = 0;
     this.onGround = false;
     this.slipEnergy = 0;
+    this._groundedFrames = 0;
 
     const w = opts.halfExtents ?? [1.3, 1.65, 4.0];
     const Ixx = this.mass / 12 * (w[1] * w[1] + w[2] * w[2]);
@@ -267,6 +268,7 @@ export class Vehicle {
     this.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), headingY);
     this.velocity.set(0, 0, 0);
     this.angularVelocity.set(0, 0, 0);
+    this._groundedFrames = 0;
     this.powertrain.gear = 2;
     this.powertrain.rpm = this.powertrain.idleRpm;
     for (const w of this.wheels) { w.omega = 0; w.steerAngle = 0; w.spinAngle = 0; }
@@ -307,9 +309,22 @@ export class Vehicle {
     }
 
     // engine + gearbox
-    const driveCmd = THREE.MathUtils.clamp(throttle - brake, -1, 1);
+    const forwardSpeed = this.forwardSpeed;
+    // Pedal behavior: S brakes in the current direction; reverse engages only
+    // after the truck has nearly stopped, avoiding an abrupt direction flip.
+    let driveCmd = throttle;
+    let serviceBrake = brake;
+    if (brake > 0) {
+      if (forwardSpeed > 0.8) serviceBrake = Math.max(serviceBrake, brake);
+      else if (forwardSpeed < -0.8) serviceBrake = Math.max(serviceBrake, brake);
+      else if (throttle < 0.05) {
+        driveCmd = -brake;
+        serviceBrake = 0;
+      }
+    }
+    driveCmd = THREE.MathUtils.clamp(driveCmd, -1, 1);
     const overSpeed = this.speedKmh > this.maxSpeedKmh;
-    this.powertrain.update(dt, driveCmd, this.forwardSpeed, null);
+    this.powertrain.update(dt, driveCmd, forwardSpeed, null);
     const ratio = this.powertrain.gearRatio * this.powertrain.finalDrive;
     const engineTorque = (this.engineOn && Math.abs(driveCmd) > 0.02 && !overSpeed)
       ? this.powertrain.torqueAt(this.powertrain.rpm) * Math.abs(driveCmd)
@@ -386,7 +401,7 @@ export class Vehicle {
         const cap = (powerLimit / Math.max(1, driveWheels.length)) * w.radius;
         tau += Math.max(-cap, Math.min(cap, driveTorquePerWheel));
       }
-      const brakeTorque = (brake * this.brakeForce + handbrake * (w.driven ? 2000 : 8000)) * 0.28;
+      const brakeTorque = (serviceBrake * this.brakeForce + handbrake * (w.driven ? 2000 : 8000)) * 0.28;
       if (Math.abs(w.omega) > 0.05) tau -= Math.sign(w.omega) * brakeTorque;
       else if (Math.abs(driveTorquePerWheel) < brakeTorque) { w.omega = 0; tau = 0; }
       w.omega += (tau / w.inertia) * dt;
@@ -398,12 +413,29 @@ export class Vehicle {
     this.onGround = contactCount > 0;
     this.slipEnergy = this.wheels.reduce((a, w) => a + Math.abs(w.slip), 0) / Math.max(1, this.wheels.length);
 
-    // anti-roll bar
+    // Anti-roll correction must oppose the load imbalance. The old sign
+    // amplified it, injecting yaw/roll even while the truck was parked.
     const fl = this.wheels.find(w => w.steerable && w.localPos.x > 0);
     const fr = this.wheels.find(w => w.steerable && w.localPos.x < 0);
     if (fl && fr) {
-      const d = (fl.load - fr.load) * 0.5;
-      this.applyAngularImpulse(right.clone().multiplyScalar(d), dt);
+      const loadDiff = fl.load - fr.load;
+      const rollRate = this.angularVelocity.dot(this.forward);
+      const rollTorque = THREE.MathUtils.clamp(-loadDiff * 0.006 - rollRate * 9000, -18000, 18000);
+      this.applyAngularImpulse(this.forward.clone().multiplyScalar(rollTorque), dt);
+    }
+
+    if (contactCount >= Math.min(2, this.wheels.length)) this._groundedFrames++;
+    else this._groundedFrames = 0;
+    // Kill solver residue only after a stable, nearly stopped landing. This
+    // prevents tiny suspension asymmetries from slowly moving the parked cab.
+    if (this._groundedFrames > 12 && speed < 0.12 && Math.abs(steerIn) < 0.01 &&
+        Math.abs(driveCmd) < 0.02 && serviceBrake < 0.02 && !handbrake &&
+        Math.abs(this.angularVelocity.y) < 0.08) {
+      this.velocity.x *= 0.2;
+      this.velocity.z *= 0.2;
+      this.angularVelocity.multiplyScalar(0.35);
+      if (this.velocity.lengthSq() < 0.0025) this.velocity.set(0, this.velocity.y, 0);
+      if (this.angularVelocity.lengthSq() < 0.0004) this.angularVelocity.set(0, 0, 0);
     }
 
     // integrate
