@@ -477,7 +477,7 @@ async function boot() {
 }
 
 // expose state for automated testing / debugging
-window.GAME = { G, vehicle, truck, city, fire, water, missions, camera, scene, renderer, hud, audio, input, BUILD,
+window.GAME = { G, vehicle, truck, city, fire, water, missions, camera, scene, renderer, hud, audio, input, sky, BUILD,
   get phase() { return G.phase; },
   start: (m) => startMission(m || G.selectedMission) };
 
@@ -508,6 +508,7 @@ function loop(now) {
       hud.toast('车辆复位到消防站');
     }
     updateGame(dt);
+    updateCamera(dt);
   } else {
     // idle camera in menus
     if (G.phase === 'menu' || G.phase === 'results') {

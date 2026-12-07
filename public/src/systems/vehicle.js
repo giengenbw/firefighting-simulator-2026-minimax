@@ -142,6 +142,10 @@ export class Powertrain {
     this.shiftTimer = 0;
   }
   get gearRatio() { return this.gears[this.gear] || 0; }
+  /** maximum crank power in watts (used to limit the drive force) */
+  get maxPowerW() {
+    return this.maxTorque * this.maxRpm * 2 * Math.PI / 60;
+  }
   get gearLabel() {
     if (this.gear === 0) return 'R';
     if (this.gear === 1) return 'N';
@@ -203,7 +207,7 @@ export class Vehicle {
     this.steerMax = opts.steerMax ?? 0.62;
     this.steerSpeedFalloff = 0.00025;
     this.maxSteerAtSpeed = 0.17;
-    this.dragCoefficient = opts.drag ?? 6.5;
+    this.dragCoefficient = opts.drag ?? 11.0;
     this.downforce = 0;
     this.rollResist = 0.014;
     this.maxSpeedKmh = opts.maxSpeed ?? 112;
@@ -375,7 +379,13 @@ export class Vehicle {
       // wheel spin
       const engineDrag = this.engineOn ? -Math.sign(w.omega) * Math.min(Math.abs(w.omega) * 1.6, 90) : 0;
       let tau = -Fx * w.radius + engineDrag;
-      if (w.driven) tau += driveTorquePerWheel;
+      if (w.driven) {
+        // the crank power limits how much force the engine can produce:
+        // F = P / v, otherwise the truck would out-accelerate its own engine
+        const powerLimit = this.powertrain.maxPowerW / Math.max(2.5, Math.abs(this.forwardSpeed));
+        const cap = (powerLimit / Math.max(1, driveWheels.length)) * w.radius;
+        tau += Math.max(-cap, Math.min(cap, driveTorquePerWheel));
+      }
       const brakeTorque = (brake * this.brakeForce + handbrake * (w.driven ? 2000 : 8000)) * 0.28;
       if (Math.abs(w.omega) > 0.05) tau -= Math.sign(w.omega) * brakeTorque;
       else if (Math.abs(driveTorquePerWheel) < brakeTorque) { w.omega = 0; tau = 0; }

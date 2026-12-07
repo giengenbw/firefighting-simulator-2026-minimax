@@ -6,6 +6,11 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const REST_COMPRESSION = 0.149;   // static suspension compression (m)
+
+// the mod's rim meshes (authored in wheels_lizardHLF20.i3d) and the dual
+// rear pair, whose two discs sit on these offsets along the rim axis
+const RIM_NODES = { FL: 'rim_front_left', FR: 'rim_front_right', RL: 'rim_back_left', RR: 'rim_back_right' };
+const DUAL_OFFSETS = { RL: [-0.361, 0.016], RR: [-0.016, 0.361] };
 const _v = new THREE.Vector3();
 const _q = new THREE.Quaternion();
 const _e = new THREE.Euler();
@@ -87,39 +92,67 @@ export class Truck {
   _bindWheels() {
     this.wheels = [];
     const metaWheels = (this.meta && this.meta.wheels) || [];
-    const list = metaWheels.length ? metaWheels : [];
-    const used = new Set();
-
-    for (const w of list) {
-      let node = this._findNode(w.node);
-      if (!node && w.id) node = this._findNodeLike(new RegExp('wheel.*' + w.id, 'i'));
-      if (!node) node = this._findNodeLike(new RegExp(w.id || 'wheel', 'i'));
-      if (!node || used.has(node)) continue;
-      used.add(node);
-      this._registerWheel(node, w.id, w.steer !== false);
+    if (metaWheels.length) {
+      for (const w of metaWheels) {
+        const node = this._findNode(w.node);
+        if (!node) continue;
+        // the mod's front pivots carry a 0.245 m outboard offset that belongs
+        // to the steering knuckle; the rim has to turn on the axle line
+        if (Math.abs(node.position.x) > 0.05) node.position.x = 0;
+        const rec = this._registerWheel(node, w.id, w.steer !== false);
+        this._addTyres(rec, w);
+      }
+      return;
     }
-
-    // anything that still looks like a wheel but is not registered
+    // fallback: pick up meshes that look like wheels
     this.model.traverse(o => {
-      if (used.has(o)) return;
       if (o.isMesh && /wheel|tire|reifen|rim/i.test(o.name)) {
         this._registerWheel(o, o.name, false);
       }
     });
+  }
 
-    // correct positions from meta if the exporter kept source-space translations
-    for (const w of this.wheels) {
-      const mw = metaWheels.find(m => m.id === w.id);
-      if (!mw || !mw.position) continue;
-      const modelPos = this._modelPos(w.node);
-      const want = new THREE.Vector3(...mw.position);
-      if (modelPos.distanceTo(want) > 0.6) {
-        const parent = w.node.parent;
-        parent.updateWorldMatrix(true, false);
-        const inv = new THREE.Matrix4().copy(parent.matrixWorld).invert();
-        w.node.position.copy(want.applyMatrix4(inv));
-        w.basePos.copy(w.node.position);
-      }
+  /**
+   * The mod ships the rims only (the Conti Hybrid tyre is a base-game asset),
+   * so build the tyre casings here and parent them to the rim nodes: they
+   * inherit the steering and the spin for free.
+   *
+   * The rim meshes are authored with their rotation axis on the local X axis
+   * and the disc facing sideways, so a tyre is a hollow ring coaxial with
+   * that axis: a lathe profile revolved around Y and turned onto X.
+   */
+  _addTyres(rec, metaWheel) {
+    const rim = RIM_NODES[metaWheel.id] && this._findNode(RIM_NODES[metaWheel.id]);
+    if (!rim) return;
+    const radius = metaWheel.radius || 0.456;   // tyre outer radius
+    const width = metaWheel.width || 0.305;     // tyre width
+    const inner = 0.28;                          // overlaps the rim flange
+    const half = width / 2;
+    const shoulder = half * 0.76;                // rounded tread shoulder
+    const offsets = DUAL_OFFSETS[metaWheel.id] || [0];
+
+    // tyre cross-section: bead on the rim, bulged tread, bead again
+    const profile = [
+      new THREE.Vector2(inner, -half),
+      new THREE.Vector2(radius - 0.021, -half),
+      new THREE.Vector2(radius, -shoulder),
+      new THREE.Vector2(radius, shoulder),
+      new THREE.Vector2(radius - 0.021, half),
+      new THREE.Vector2(inner, half),
+      new THREE.Vector2(inner, -half),
+    ];
+    const geo = new THREE.LatheGeometry(profile, 28);
+    const rubber = new THREE.MeshStandardMaterial({
+      color: 0x14151a, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide,
+    });
+    for (const off of offsets) {
+      const tyre = new THREE.Mesh(geo, rubber);
+      tyre.rotation.z = -Math.PI / 2;   // lathe axis Y -> rim axis X
+      tyre.position.set(off, 0, 0);
+      tyre.castShadow = true;
+      tyre.receiveShadow = true;
+      tyre.name = 'tyre_' + metaWheel.id;
+      rim.add(tyre);
     }
   }
 
@@ -279,18 +312,29 @@ export class Truck {
 
   /** match visual wheels to physics wheels */
   bindPhysics(vehicle) {
+    const metaWheels = (this.meta && this.meta.wheels) || [];
     for (const w of this.wheels) {
-      const mp = this._modelPos(w.node);
-      const local = mp.clone().sub(this.comOffset);
+      const mw = metaWheels.find(m => m.node === w.node.name || m.id === w.id);
+      let local;
+      if (mw && mw.position) {
+        // the meta is already in the three.js frame (truck-root space)
+        local = new THREE.Vector3(...mw.position).sub(this.comOffset);
+      } else {
+        // the model keeps GIANTS coordinates (nose +Z); rotate into three.js
+        const mp = this._modelPos(w.node);
+        local = new THREE.Vector3(-mp.x, mp.y, -mp.z).sub(this.comOffset);
+      }
       let best = -1, bd = Infinity;
       vehicle.wheels.forEach((p, j) => {
         const d = p.localPos.distanceTo(local);
         if (d < bd) { bd = d; best = j; }
       });
       w.physIndex = best;
-      // steer front wheels
-      const front = /FL|FR|VL|VR/i.test(w.id) || (bd < 0.4 && local.z < 0);
-      w.steer = front;
+      if (mw) w.steer = mw.steer !== false;
+      else {
+        const front = /FL|FR|VL|VR/i.test(w.id) || (bd < 0.4 && local.z < 0);
+        w.steer = front;
+      }
     }
   }
 

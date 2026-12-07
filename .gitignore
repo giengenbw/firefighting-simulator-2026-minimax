@@ -1,0 +1,18 @@
+# Original FS25 "lizardHLF20" mod assets (GIANTS / Farming Simulator copyright).
+# They are not redistributed here; the derived public/models/lizard_hlf20.glb
+# is committed instead. See README.md for how to rebuild it.
+assets_src/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# GPL-3.0 reference copies kept only for study - never shipped
+tools/i3d2gltf/_ref_*.py
+
+# Scratch probes and texture dumps
+tools/texprobe/
+tools/i3d2gltf/_probe*.py
+tools/i3d2gltf/_glbprobe.py
+tools/i3d2gltf/_matprobe.py
+probe_*.py
