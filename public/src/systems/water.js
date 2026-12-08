@@ -2,17 +2,36 @@
 //  water.js — tank, pump, monitor / hand line flow, hydrant refill
 // ─────────────────────────────────────────────────────────────
 export class WaterSystem {
-  constructor() {
-    this.capacity = 2000;      // litres
-    this.tank = 2000;
+  constructor(equipment = {}) {
+    this.cfg = {
+      tankCapacity: 2000,      // litres
+      monitorFlow: 1200,       // L/min
+      hoseFlow: 300,           // L/min
+      idleFlow: 220,           // L/min
+      monitorPressure: 8.5,    // bar
+      hosePressure: 4.5,       // bar
+      idlePressure: 3.2,       // bar
+      refillRate: 900,         // L/s from a hydrant
+      ...equipment,
+    };
+    this.capacity = this.cfg.tankCapacity;
+    this.tank = this.capacity;
     this.pumpOn = false;
     this.pressure = 0;         // bar
     this.flow = 0;             // L/min
     this.monitorOn = false;
     this.hoseOn = false;
     this.refilling = false;
-    this.refillRate = 900;     // L/s from a hydrant
+    this.refillRate = this.cfg.refillRate;
     this.outflow = 0;
+  }
+
+  /** 应用车辆包里的装备参数（换车时调用） */
+  applyEquipment(equipment) {
+    this.cfg = { ...this.cfg, ...equipment };
+    this.capacity = this.cfg.tankCapacity;
+    this.refillRate = this.cfg.refillRate;
+    this.tank = Math.min(this.tank, this.capacity);
   }
 
   get hasWater() { return this.tank > 0.5; }
@@ -27,12 +46,14 @@ export class WaterSystem {
   update(dt, nearHydrant) {
     let target = 0;
     if (this.pumpOn && this.hasWater) {
-      if (this.monitorOn) target = 1200;       // L/min
-      else if (this.hoseOn) target = 300;
-      else target = 220;                       // pump idle / tank filling
+      if (this.monitorOn) target = this.cfg.monitorFlow;   // L/min
+      else if (this.hoseOn) target = this.cfg.hoseFlow;
+      else target = this.cfg.idleFlow;                      // pump idle / tank filling
     }
     // pressure ramps up with the pump
-    const wantP = this.pumpOn && this.hasWater ? (this.monitorOn ? 8.5 : this.hoseOn ? 4.5 : 3.2) : 0;
+    const wantP = this.pumpOn && this.hasWater
+      ? (this.monitorOn ? this.cfg.monitorPressure : this.hoseOn ? this.cfg.hosePressure : this.cfg.idlePressure)
+      : 0;
     this.pressure += (wantP - this.pressure) * Math.min(1, dt * 3.5);
 
     let used = 0;

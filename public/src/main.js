@@ -12,6 +12,7 @@ import { FireSystem } from './systems/fire.js';
 import { WaterSystem } from './systems/water.js';
 import { MissionRunner, MISSIONS } from './systems/missions.js';
 import { HUD } from './ui/hud.js';
+import { VehicleRegistry, FALLBACK_PACK } from './systems/registry.js';
 
 const $ = (id) => document.getElementById(id);
 const BUILD = '2026.12.07-b5';
@@ -54,34 +55,37 @@ const city = new City(scene, 20261204);
 city.setDusk(true);
 
 const fire = new FireSystem(scene, city, 'high');
-const water = new WaterSystem();
 
-const COM = new THREE.Vector3(0, 0.7, -0.3);
+/* ══════════════════ vehicle pack ══════════════════
+   一款消防车 = 一个 manifest（public/vehicles/<id>.json）。
+   物理参数、车轮、装备都从这里来，换车只改 manifest。 */
+const registry = new VehicleRegistry();
+const pack = await registry.resolve();
+
+const water = new WaterSystem(pack.equipment);
+
+const COM = new THREE.Vector3().fromArray(pack.physics.comOffset);
 const vehicle = new Vehicle({
-  mass: 12800,
-  halfExtents: [1.3, 1.65, 4.0],
-  boxCenterY: 1.65,
+  mass: pack.physics.mass,
+  halfExtents: pack.physics.halfExtents,
+  boxCenterY: pack.physics.boxCenterY,
   comOffset: [COM.x, COM.y, COM.z],
-  steerMax: 0.62,
-  drag: 3.0
+  steerMax: pack.physics.steerMax,
+  drag: pack.physics.drag
 });
 vehicle.collision.boxes = city.colliders;
 
-const WHEEL_DEF = [
-  { id: 'FL', pos: [-0.901, -0.055, -2.242], steer: true, drive: true, k: 235000 },
-  { id: 'FR', pos: [0.901, -0.055, -2.242], steer: true, drive: true, k: 235000 },
-  { id: 'RL', pos: [-0.761, -0.052, 2.006], steer: false, drive: true, k: 205000 },
-  { id: 'RR', pos: [0.761, -0.052, 2.006], steer: false, drive: true, k: 205000 }
-];
-for (const w of WHEEL_DEF) {
+for (const w of pack.wheels) {
   vehicle.addWheel(new Wheel({
-    position: w.pos, radius: 0.456, width: 0.305,
+    position: w.position, radius: w.radius, width: w.width,
     steer: w.steer, drive: w.drive,
     restLength: 0.30, travel: 0.25,
-    stiffness: w.k, damping: 27000, friction: 1.05
+    stiffness: w.stiffness, damping: 27000, friction: 1.05
   }));
 }
-vehicle.reset(new THREE.Vector3(-36, 0.8, 70), -Math.PI / 2);
+const SPAWN_POS = new THREE.Vector3().fromArray(pack.spawn.position);
+const SPAWN_HEADING = pack.spawn.heading;
+vehicle.reset(SPAWN_POS.clone(), SPAWN_HEADING);
 
 const truck = new Truck(scene);
 truck.comOffset.copy(COM);
@@ -346,7 +350,7 @@ function startMission(m) {
   G.selectedMission = m;
   fire.reset();
   water.reset();
-  vehicle.reset(new THREE.Vector3(-36, 0.8, 70), -Math.PI / 2);
+  vehicle.reset(SPAWN_POS.clone(), SPAWN_HEADING);
   vehicle.damage = 0; vehicle.fuel = 1;
   truck.setBeacons(true);
   truck.setMonitorActive(false);
@@ -467,22 +471,26 @@ async function boot() {
   const setP = (p, t) => { fill.style.width = p + '%'; if (t) msg.textContent = t; };
   setP(15, '正在生成城市…');
   await new Promise(r => setTimeout(r, 30));
-  setP(45, '正在解密并装载 HLF 20 模型…');
+  setP(45, '正在装载 ' + (pack.name || '车辆') + ' 模型…');
   await new Promise(r => setTimeout(r, 30));
-  const res = await truck.loadModel('./models/lizard_hlf20.glb', './models/lizard_hlf20.meta.json');
+  const res = await truck.loadModel(pack.model.url, pack.model.meta);
   setP(80, '正在组装车辆…');
   await new Promise(r => setTimeout(r, 20));
   truck.bindPhysics(vehicle);
   setP(100, res.ok ? '准备就绪' : '使用备用车辆模型');
   await new Promise(r => setTimeout(r, 260));
   $('loading').classList.remove('active');
-  $('menu').classList.add('active');
-  G.phase = 'menu';
+  // 只在没有任务已经开始时才回到主菜单：模型加载较慢时，
+  // 用户可能已经用 Enter 直接进任务了，这时再弹菜单会盖住游戏画面。
+  if (G.phase === 'loading') {
+    $('menu').classList.add('active');
+    G.phase = 'menu';
+  }
   if (!res.ok) hud.toast('未能加载 GLB 模型，已启用程序化备用车辆', 6);
 }
 
 // expose state for automated testing / debugging
-window.GAME = { G, vehicle, truck, city, fire, water, missions, camera, scene, renderer, hud, audio, input, sky, BUILD,
+window.GAME = { G, vehicle, truck, city, fire, water, missions, camera, scene, renderer, hud, audio, input, sky, registry, pack, BUILD,
   updateCamera,
   get phase() { return G.phase; },
   start: (m) => startMission(m || G.selectedMission) };

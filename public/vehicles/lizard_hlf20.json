@@ -1,0 +1,221 @@
+{
+  "id": "lizard_hlf20",
+  "name": "HLF 20",
+  "nameZh": "LIZARD HLF 20 救援消防车",
+  "description": "德国 HLF 20 救援消防车，320 hp / 12.8 t，2000 L 水罐，车载炮 + 手持水带。",
+  "source": "FS25 mod: lizardHLF20",
+  "model": {
+    "url": "./models/lizard_hlf20.glb",
+    "meta": "./models/lizard_hlf20.meta.json"
+  },
+  "physics": {
+    "mass": 12800.0,
+    "halfExtents": [
+      1.3,
+      1.65,
+      4.0
+    ],
+    "boxCenterY": 1.65,
+    "comOffset": [
+      -0.0,
+      0.7,
+      -0.3
+    ],
+    "steerMax": 0.62,
+    "drag": 3.0,
+    "maxSpeedKmh": 110
+  },
+  "wheels": [
+    {
+      "id": "FL",
+      "node": "wheel_VL_rot",
+      "position": [
+        -0.9013,
+        0.4936,
+        -2.5422
+      ],
+      "radius": 0.456,
+      "width": 0.305,
+      "steer": true,
+      "drive": true,
+      "stiffness": 235000,
+      "pivot": [
+        -1.1463,
+        0.4977,
+        -2.5421
+      ]
+    },
+    {
+      "id": "FR",
+      "node": "wheel_VR_rot",
+      "position": [
+        0.901,
+        0.4936,
+        -2.5422
+      ],
+      "radius": 0.456,
+      "width": 0.305,
+      "steer": false,
+      "drive": true,
+      "stiffness": 205000,
+      "pivot": [
+        1.146,
+        0.4977,
+        -2.5421
+      ]
+    },
+    {
+      "id": "RL",
+      "node": "wheel_HL_rot",
+      "position": [
+        -0.761,
+        0.4977,
+        1.706
+      ],
+      "radius": 0.456,
+      "width": 0.305,
+      "steer": true,
+      "drive": true,
+      "stiffness": 235000,
+      "pivot": [
+        -0.761,
+        0.4977,
+        1.706
+      ]
+    },
+    {
+      "id": "RR",
+      "node": "wheel_HR_rot",
+      "position": [
+        0.761,
+        0.4977,
+        1.706
+      ],
+      "radius": 0.456,
+      "width": 0.305,
+      "steer": false,
+      "drive": true,
+      "stiffness": 205000,
+      "rim": "rim_front_left",
+      "dualOffsets": [
+        0.34,
+        1.552,
+        2.7639
+      ],
+      "pivot": [
+        0.761,
+        0.4977,
+        1.706
+      ]
+    }
+  ],
+  "equipment": {
+    "tankCapacity": 2000,
+    "monitorFlow": 1200,
+    "hoseFlow": 300,
+    "idleFlow": 220,
+    "monitorPressure": 8.5,
+    "hosePressure": 4.5,
+    "idlePressure": 3.2,
+    "refillRate": 900
+  },
+  "spawn": {
+    "position": [
+      -36,
+      0.8,
+      70
+    ],
+    "heading": -1.5707963267948966
+  },
+  "fs25": {
+    "modName": "lizardHLF20",
+    "version": "1.0.0.0",
+    "vehicleName": "HLF 20",
+    "category": "MOD",
+    "size": {
+      "width": 2.6,
+      "length": 8.0,
+      "height": 3.3
+    },
+    "mass": 12800.0,
+    "powerHp": 320,
+    "maxSpeedKmh": 110,
+    "tankLitres": 2000,
+    "price": 259000,
+    "frame": {
+      "up": "Y",
+      "forward": "+Z",
+      "left": "+X",
+      "note": "GIANTS 原生坐标系；游戏内转换为 three.js（车头 -Z，+X 向右）"
+    },
+    "wheels": [
+      {
+        "id": "FL",
+        "knuckle": "wheel_VL",
+        "pivot": "wheel_VL_rot",
+        "rim": null,
+        "position": [
+          -0.9013,
+          0.4936,
+          -2.5422
+        ],
+        "radius": 0.456,
+        "width": 0.305,
+        "steer": true,
+        "drive": true
+      },
+      {
+        "id": "FR",
+        "knuckle": "wheel_VR",
+        "pivot": "wheel_VR_rot",
+        "rim": null,
+        "position": [
+          0.901,
+          0.4936,
+          -2.5422
+        ],
+        "radius": 0.456,
+        "width": 0.305,
+        "steer": false,
+        "drive": true
+      },
+      {
+        "id": "RL",
+        "knuckle": "wheel_HL",
+        "pivot": "wheel_HL_rot",
+        "rim": null,
+        "position": [
+          -0.761,
+          0.4977,
+          1.706
+        ],
+        "radius": 0.456,
+        "width": 0.305,
+        "steer": true,
+        "drive": true
+      },
+      {
+        "id": "RR",
+        "knuckle": "wheel_HR",
+        "pivot": "wheel_HR_rot",
+        "rim": "rim_front_left",
+        "position": [
+          0.761,
+          0.4977,
+          1.706
+        ],
+        "radius": 0.456,
+        "width": 0.305,
+        "steer": false,
+        "drive": true
+      }
+    ],
+    "beacons": [
+      "Beacon_0"
+    ],
+    "blitzers": [
+      "Blitzer_0"
+    ],
+    "fillLitresPerSecond": 300.0
+  }
+}

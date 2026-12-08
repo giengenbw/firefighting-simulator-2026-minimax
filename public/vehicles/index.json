@@ -1,0 +1,12 @@
+{
+  "default": "lizard_hlf20",
+  "vehicles": [
+    {
+      "id": "lizard_hlf20",
+      "name": "HLF 20",
+      "nameZh": "LIZARD HLF 20 救援消防车",
+      "description": "德国 HLF 20 救援消防车，320 hp / 12.8 t，2000 L 水罐，车载炮 + 手持水带。",
+      "manifest": "lizard_hlf20.json"
+    }
+  ]
+}

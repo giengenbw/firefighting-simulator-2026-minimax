@@ -7,10 +7,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const REST_COMPRESSION = 0.149;   // static suspension compression (m)
 
-// the mod's rim meshes (authored in wheels_lizardHLF20.i3d) and the dual
-// rear pair, whose two discs sit on these offsets along the rim axis
-const RIM_NODES = { FL: 'rim_front_left', FR: 'rim_front_right', RL: 'rim_back_left', RR: 'rim_back_right' };
-const DUAL_OFFSETS = { RL: [-0.361, 0.016], RR: [-0.016, 0.361] };
+// The rim meshes live in the mod's separate wheel scene. Which rim belongs
+// to which wheel, which way its axle points and where the discs of a dual
+// wheel sit all come from the vehicle pack manifest, so a different truck
+// needs no code change here.
+const RIM_FALLBACK = /rim|reifen|tire|tyre/i;
 const _v = new THREE.Vector3();
 const _q = new THREE.Quaternion();
 const _e = new THREE.Euler();
@@ -46,6 +47,10 @@ export class Truck {
     this.doorDefinitions = [];
   }
 
+  /**
+   * 载入车辆模型。url / metaUrl 来自车辆包 manifest，
+   * 因此换车只需要换一个 manifest，游戏逻辑不动。
+   */
   async loadModel(url, metaUrl) {
     const loader = new GLTFLoader();
     let gltf = null, meta = null;
@@ -164,14 +169,17 @@ export class Truck {
    * that axis: a lathe profile revolved around Y and turned onto X.
    */
   _addTyres(rec, metaWheel) {
-    const rim = RIM_NODES[metaWheel.id] && this._findNode(RIM_NODES[metaWheel.id]);
+    const rim = this._findRimNode(rec, metaWheel);
     if (!rim) return;
     const radius = metaWheel.radius || 0.456;   // tyre outer radius
     const width = metaWheel.width || 0.305;     // tyre width
     const inner = 0.28;                          // overlaps the rim flange
     const half = width / 2;
     const shoulder = half * 0.76;                // rounded tread shoulder
-    const offsets = DUAL_OFFSETS[metaWheel.id] || [0];
+    // a dual wheel carries two discs: the manifest lists their offsets
+    const offsets = (metaWheel.dualOffsets && metaWheel.dualOffsets.length)
+      ? metaWheel.dualOffsets : [0];
+    const axis = metaWheel.axleAxis || 'x';     // rim axle axis in rim space
 
     // tyre cross-section: bead on the rim, bulged tread, bead again
     const profile = [
@@ -189,13 +197,31 @@ export class Truck {
     });
     for (const off of offsets) {
       const tyre = new THREE.Mesh(geo, rubber);
-      tyre.rotation.z = -Math.PI / 2;   // lathe axis Y -> rim axis X
-      tyre.position.set(off, 0, 0);
+      // the lathe is built around Y, turn it onto the rim axle
+      if (axis === 'x') tyre.rotation.z = -Math.PI / 2;
+      else if (axis === 'z') tyre.rotation.x = Math.PI / 2;
+      if (axis === 'x') tyre.position.set(off, 0, 0);
+      else if (axis === 'y') tyre.position.set(0, off, 0);
+      else tyre.position.set(0, 0, off);
       tyre.castShadow = true;
       tyre.receiveShadow = true;
       tyre.name = 'tyre_' + metaWheel.id;
       rim.add(tyre);
     }
+  }
+
+  /** The rim mesh of a wheel: named by the manifest, otherwise the first
+   *  mesh under the pivot that looks like a rim. */
+  _findRimNode(rec, metaWheel) {
+    if (metaWheel.rim) {
+      const named = this._findNode(metaWheel.rim);
+      if (named) return named;
+    }
+    let found = null;
+    rec.node.traverse(o => {
+      if (!found && o.isMesh && RIM_FALLBACK.test(o.name || '')) found = o;
+    });
+    return found || rec.node;
   }
 
   _modelPos(node) {
