@@ -1,6 +1,24 @@
-# Firefighting Simulator 2026 — Fire Commander
+<p align="center">
+  <img src="assets/logo.png" alt="Firefighting Simulator 2026 — Fire Commander" width="128" />
+</p>
 
-Browser driving and firefighting prototype built around an HLF 20, with Farming Simulator 25 vehicle source files in the same repository.
+<h1 align="center">Firefighting Simulator 2026 — Fire Commander</h1>
+
+<p align="center">Browser driving and firefighting prototype built around an HLF 20, with Farming Simulator 25 vehicle source files in the same repository.</p>
+
+<p align="center">
+  <a href="#readme-en"><img alt="English" src="https://img.shields.io/badge/English-EN-0F766E?style=for-the-badge" /></a>
+  <a href="#readme-de"><img alt="Deutsch" src="https://img.shields.io/badge/Deutsch-DE-0F766E?style=for-the-badge" /></a>
+  <a href="#readme-zh"><img alt="中文" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-ZH-0F766E?style=for-the-badge" /></a>
+</p>
+
+<p align="center">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-Three.js-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
+  <img alt="version" src="https://img.shields.io/badge/version-2026-0F172A?style=flat-square" />
+  <img alt="status" src="https://img.shields.io/badge/status-prototype-0369A1?style=flat-square" />
+</p>
+
+<a id="readme-en"></a>
 
 ## English
 
@@ -91,6 +109,8 @@ A plain static server of the game folder is `python -m http.server 8123 --direct
 - There is no root `LICENSE` file. `public/vendor/three/LICENSE` covers the bundled Three.js only.
 - The regression page and the missing validator mean the asset path should be rechecked after a conversion change. Presence of `lizard_hlf20.glb` shows a model file is shipped; it does not show that `validate_glb.py` was run from this tree.
 
+<a id="readme-de"></a>
+
 ## Deutsch
 
 ### Überblick
@@ -179,6 +199,8 @@ Ein einfacher Statikserver des Spielordners ist `python -m http.server 8123 --di
 - `assets_src/` und die GLB nicht kopieren, ändern oder weitergeben, bevor die Lizenz des FS25-Mods, die GIANTS-Bedingungen und die Lizenz des eingebundenen Decoders geprüft sind. Ein sichtbares Repository ist diese Erlaubnis nicht.
 - Eine `LICENSE`-Datei im Stamm fehlt. `public/vendor/three/LICENSE` gilt nur für das mitgelieferte Three.js.
 - Die Regressionsseite und der fehlende Validator bedeuten, dass der Asset-Pfad nach einer Konvertierungsänderung erneut zu prüfen ist. Das Vorhandensein von `lizard_hlf20.glb` zeigt eine ausgelieferte Modelldatei; es zeigt nicht, dass `validate_glb.py` aus diesem Baum gelaufen ist.
+
+<a id="readme-zh"></a>
 
 ## 中文
 
